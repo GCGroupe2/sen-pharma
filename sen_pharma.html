@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN PHARMA | Localisation & Achat de Médicaments à Kaolack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #0d8a4f; --primary-dark: #0a6b3d; --primary-light: #e8f5e9;
+      --accent: #00c853; --accent-glow: rgba(0, 200, 83, 0.3);
+      --dark: #1a1a2e; --dark-light: #16213e;
+      --glass: rgba(255, 255, 255, 0.08); --glass-border: rgba(255, 255, 255, 0.18);
+      --text: #f0f0f0; --text-muted: #b0b0b0;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.3); --radius: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --bg-gradient: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      --card-bg: var(--glass);
+    }
+
+    /* MODE CLAIR */
+    [data-theme="light"] {
+      --dark: #f5f7fa;
+      --dark-light: #eef2f7;
+      --glass: rgba(255, 255, 255, 0.6);
+      --glass-border: rgba(0, 0, 0, 0.1);
+      --text: #1a1a2e;
+      --text-muted: #555;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      --bg-gradient: linear-gradient(135deg, #e0f7fa 0%, #f1f8e9 50%, #fff3e0 100%);
+      --card-bg: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text); min-height: 100vh; overflow-x: hidden;
+      transition: background 0.5s ease, color 0.3s ease;
+    }
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(12, 167, 94, 0.15); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border); padding: 0 2rem;
+      transition: background 0.3s;
+    }
+    [data-theme="light"] .navbar { background: rgba(255,255,255,0.7); }
+    .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 70px; }
+    .logo { font-size: 1.6rem; font-weight: 800; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; letter-spacing: 1px; }
+    .logo i { font-size: 1.8rem; }
+    .nav-menu { display: flex; list-style: none; gap: 0.5rem; align-items: center; }
+    .nav-link { color: var(--text); text-decoration: none; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 500; font-size: 0.9rem; transition: var(--transition); cursor: pointer; border: none; background: transparent; font-family: inherit; }
+    .nav-link:hover, .nav-link.active { background: var(--accent); color: var(--dark); box-shadow: 0 0 20px var(--accent-glow); }
+    .nav-actions { display: flex; align-items: center; gap: 0.8rem; }
+    .theme-toggle, .login-btn, .logout-btn {
+      background: var(--glass); border: 1px solid var(--glass-border); color: var(--text);
+      width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex;
+      align-items: center; justify-content: center; transition: var(--transition); font-size: 1rem;
+    }
+    .theme-toggle:hover, .login-btn:hover { background: var(--accent); color: var(--dark); border-color: var(--accent); }
+    .logout-btn { width: auto; padding: 0 1rem; border-radius: 50px; font-size: 0.85rem; gap: 0.4rem; display: none; }
+    .logout-btn.show { display: flex; }
+    .user-pill { font-size: 0.8rem; color: var(--accent); font-weight: 600; display: none; }
+    .user-pill.show { display: block; }
+    .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+    main { padding-top: 70px; min-height: calc(100vh - 200px); }
+    .page { display: none; animation: fadeIn 0.5s ease; padding: 2rem; max-width: 1400px; margin: 0 auto; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .hero { position: relative; min-height: 90vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; border-radius: var(--radius); margin: 1rem 0; }
+    .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=1920') center/cover; filter: brightness(0.3); }
+    [data-theme="light"] .hero-bg { filter: brightness(0.6); }
+    .hero-content { position: relative; z-index: 2; max-width: 900px; padding: 2rem; }
+    .hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem; background: linear-gradient(135deg, var(--accent), #69f0ae); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2; }
+    .hero p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.8; }
+    .hero-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2.5rem; background: var(--accent); color: var(--dark); text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 1rem; transition: var(--transition); border: none; cursor: pointer; box-shadow: 0 4px 20px var(--accent-glow); }
+    .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0, 200, 83, 0.5); }
+    .hero-image-bottom { margin-top: 3rem; width: 100%; max-width: 800px; height: 300px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); border: 2px solid var(--glass-border); }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem; }
+    .feature-card { background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 2rem; text-align: center; transition: var(--transition); }
+    .feature-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 40px rgba(0, 200, 83, 0.2); }
+    .feature-card i { font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem; }
+    .feature-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .feature-card p { color: var(--text-muted); font-size: 0.9rem; }
+    .page-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; text-align: center; }
+    .page-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 2rem; }
+    .pharmacy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+    .pharmacy-card { background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 1.5rem; transition: var(--transition); position: relative; overflow: hidden; }
+    .pharmacy-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 30px rgba(0, 200, 83, 0.15); }
+    .pharmacy-badge { position: absolute; top: 1rem; right: 1rem; padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; }
+    .badge-24h { background: #ff1744; color: white; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 23, 68, 0.7); } 50% { box-shadow: 0 0 0 10px rgba(255, 23, 68, 0); } }
+    .badge-standard { background: var(--primary); color: white; }
+    .pharmacy-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--accent); }
+    .pharmacy-detail { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
+    .pharmacy-detail i { color: var(--accent); width: 16px; }
+    .pharmacy-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+    .btn { flex: 1; padding: 0.7rem; border-radius: 10px; border: none; font-family: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: var(--dark); }
+    .btn-primary:hover { background: #00e676; transform: scale(1.02); }
+    .btn-secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    .btn-secondary:hover { background: var(--accent); color: var(--dark); }
+    .btn-meds { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+    .btn-meds:hover { opacity: 0.9; transform: scale(1.02); }
+    .meds-container { max-width: 1000px; margin: 0 auto; }
+    .meds-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+    .meds-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .med-tab { padding: 0.5rem 1.2rem; border-radius: 50px; border: 1px solid var(--glass-border); background: var(--card-bg); color: var(--text); cursor: pointer; transition: var(--transition); font-family: inherit; font-size: 0.85rem; }
+    .med-tab.active, .med-tab:hover { background: var(--accent); color: var(--dark); border-color: var(--accent); }
+    .meds-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .med-item { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1rem; display: flex; justify-content: space-between; align-items: center; transition: var(--transition); cursor: pointer; }
+    .med-item:hover { border-color: var(--accent); }
+    .med-item.selected { border-color: var(--accent); background: rgba(0, 200, 83, 0.1); }
+    .med-info h4 { font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .med-info span { font-size: 0.8rem; color: var(--text-muted); }
+    .med-price { font-weight: 700; color: var(--accent); font-size: 1.1rem; }
+    .med-check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--glass-border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); color: transparent; }
+    .med-item.selected .med-check { background: var(--accent); border-color: var(--accent); color: var(--dark); }
+    .ordonnance-section { background: var(--card-bg); border: 2px dashed var(--accent); border-radius: var(--radius); padding: 2rem; text-align: center; margin-bottom: 2rem; }
+    .ordonnance-section h3 { margin-bottom: 1rem; color: var(--accent); }
+    .ordonnance-section input[type="file"] { display: none; }
+    .upload-zone { border: 2px dashed var(--glass-border); border-radius: 12px; padding: 2rem; cursor: pointer; transition: var(--transition); margin-bottom: 1rem; }
+    .upload-zone:hover { border-color: var(--accent); background: rgba(0, 200, 83, 0.05); }
+    .upload-zone i { font-size: 2rem; color: var(--accent); margin-bottom: 0.5rem; }
+    .cart-summary { position: fixed; bottom: 2rem; right: 2rem; background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 1.5rem; min-width: 300px; box-shadow: var(--shadow); z-index: 100; display: none; }
+    .cart-summary.show { display: block; }
+    .cart-summary h4 { margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .cart-total { font-size: 1.5rem; font-weight: 700; color: var(--accent); text-align: right; margin: 1rem 0; }
+    .payment-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 2rem; }
+    .payment-modal.show { display: flex; }
+    .payment-box { background: var(--dark); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 2rem; max-width: 500px; width: 100%; animation: slideUp 0.3s ease; }
+    @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .payment-box h2 { text-align: center; margin-bottom: 1.5rem; color: var(--accent); }
+    .payment-methods { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+    .pay-method { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid var(--glass-border); border-radius: 12px; cursor: pointer; transition: var(--transition); background: var(--glass); }
+    .pay-method:hover, .pay-method.selected { border-color: var(--accent); background: rgba(0, 200, 83, 0.1); }
+    .pay-method i { font-size: 1.5rem; color: var(--accent); }
+    .pay-method-info h4 { margin-bottom: 0.2rem; }
+    .pay-method-info p { font-size: 0.8rem; color: var(--text-muted); }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .form-group input { width: 100%; padding: 0.8rem 1rem; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass); color: var(--text); font-family: inherit; font-size: 0.95rem; }
+    .form-group input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .carte-section { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 2rem; margin-bottom: 2rem; text-align: center; }
+    .carte-section h2 { color: var(--accent); margin-bottom: 1rem; }
+    .carte-placeholder { width: 100%; height: 500px; background: linear-gradient(135deg, rgba(0,200,83,0.1), rgba(13,138,79,0.1)); border-radius: 12px; border: 2px dashed var(--glass-border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+    .carte-placeholder i { font-size: 3rem; color: var(--accent); }
+    .carte-placeholder p { color: var(--text-muted); }
+    .map-controls { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    #map { width: 100%; height: 600px; border-radius: var(--radius); border: 1px solid var(--glass-border); z-index: 1; }
+    .map-info-panel { background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 1.5rem; margin-top: 1rem; }
+    .nearest-info { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(0, 200, 83, 0.1); border-radius: 12px; border-left: 4px solid var(--accent); }
+    .nearest-info i { font-size: 2rem; color: var(--accent); }
+    .conseil-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+    .conseil-card { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 1.5rem; transition: var(--transition); }
+    .conseil-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .conseil-card i { font-size: 2rem; color: var(--accent); margin-bottom: 1rem; }
+    .conseil-card h3 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+    .conseil-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+    .chatbot-container { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: var(--radius); overflow: hidden; max-width: 800px; margin: 0 auto; }
+    .chatbot-header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); padding: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+    .chatbot-header i { font-size: 2rem; }
+    .chatbot-header h3 { flex: 1; }
+    .chatbot-messages { height: 400px; overflow-y: auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .chat-message { max-width: 80%; padding: 1rem; border-radius: 12px; font-size: 0.9rem; line-height: 1.5; animation: fadeIn 0.3s ease; }
+    .chat-message.user { align-self: flex-end; background: var(--accent); color: var(--dark); border-bottom-right-radius: 2px; }
+    .chat-message.bot { align-self: flex-start; background: var(--glass); border: 1px solid var(--glass-border); border-bottom-left-radius: 2px; }
+    .chat-message.bot .read-btn { margin-top: 0.5rem; padding: 0.3rem 0.8rem; font-size: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 50px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; }
+    .chatbot-input { display: flex; gap: 0.5rem; padding: 1rem; border-top: 1px solid var(--glass-border); }
+    .chatbot-input input { flex: 1; padding: 0.8rem 1rem; border-radius: 50px; border: 1px solid var(--glass-border); background: var(--glass); color: var(--text); font-family: inherit; }
+    .chatbot-input input:focus { outline: none; border-color: var(--accent); }
+    .chatbot-input button { width: 45px; height: 45px; border-radius: 50%; border: none; background: var(--accent); color: var(--dark); cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; }
+    .chatbot-input button:hover { transform: scale(1.1); }
+    .typing-indicator { display: flex; gap: 0.3rem; padding: 0.8rem 1rem; }
+    .typing-indicator span { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
+    .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+    .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+    .about-hero { text-align: center; padding: 3rem 2rem; background: var(--card-bg); border-radius: var(--radius); margin-bottom: 2rem; border: 1px solid var(--glass-border); }
+    .about-hero h2 { font-size: 2rem; color: var(--accent); margin-bottom: 1rem; }
+    .about-hero p { max-width: 800px; margin: 0 auto; line-height: 1.8; color: var(--text-muted); }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .team-card { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 1.5rem; text-align: center; transition: var(--transition); }
+    .team-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .team-card .avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: 700; color: white; }
+    .team-card h4 { font-size: 1rem; margin-bottom: 0.3rem; }
+    .team-card span { font-size: 0.8rem; color: var(--text-muted); }
+    .contact-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .contact-item { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: var(--card-bg); border-radius: 12px; border: 1px solid var(--glass-border); }
+    .contact-item i { font-size: 1.2rem; color: var(--accent); }
+    .admin-panel { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 2rem; }
+    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card { background: var(--dark); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.5rem; text-align: center; }
+    .stat-card h3 { font-size: 2rem; color: var(--accent); margin-bottom: 0.5rem; }
+    .stat-card p { color: var(--text-muted); font-size: 0.9rem; }
+    .admin-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .admin-table th, .admin-table td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--glass-border); }
+    .admin-table th { color: var(--accent); font-weight: 600; background: var(--glass); }
+    .admin-table tr:hover { background: var(--glass); }
+    footer { background: var(--dark); border-top: 1px solid var(--glass-border); padding: 2rem; text-align: center; margin-top: 3rem; }
+    .footer-content { max-width: 1400px; margin: 0 auto; }
+    .footer-content p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; }
+    .footer-content .highlight { color: var(--accent); font-weight: 600; }
+
+    /* LOGIN MODAL */
+    .login-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 2rem; }
+    .login-modal.show { display: flex; }
+    .login-box { background: var(--dark); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 2.5rem; max-width: 420px; width: 100%; animation: slideUp 0.3s ease; }
+    .login-box h2 { text-align: center; margin-bottom: 1.5rem; color: var(--accent); }
+    .login-box .form-group { margin-bottom: 1.2rem; }
+    .login-box .form-group label { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.4rem; }
+    .login-box .form-group input { background: var(--glass); }
+    .login-error { color: #ff1744; font-size: 0.85rem; text-align: center; margin-top: 0.5rem; display: none; }
+    .login-error.show { display: block; }
+
+    @media (max-width: 768px) {
+      .nav-menu { position: fixed; top: 70px; right: -100%; width: 280px; height: calc(100vh - 70px); background: var(--dark); flex-direction: column; padding: 2rem; transition: var(--transition); border-left: 1px solid var(--glass-border); }
+      .nav-menu.open { right: 0; }
+      .nav-toggle { display: block; }
+      .hero h1 { font-size: 2rem; }
+      .pharmacy-grid { grid-template-columns: 1fr; }
+      #map { height: 400px; }
+      .cart-summary { left: 1rem; right: 1rem; bottom: 1rem; min-width: auto; }
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="showPage('accueil'); return false;">
+        <i class="fas fa-capsules"></i> SEN PHARMA
+      </a>
+      <button class="nav-toggle" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><button class="nav-link active" onclick="showPage('accueil')">Accueil</button></li>
+        <li><button class="nav-link" onclick="showPage('pharmacies')">Pharmacies</button></li>
+        <li><button class="nav-link" onclick="showPage('cartes')">Cartes</button></li>
+        <li><button class="nav-link" onclick="showPage('localiser')">Me localiser</button></li>
+        <li><button class="nav-link" onclick="showPage('teleconseil')">Téléconseil</button></li>
+        <li><button class="nav-link" onclick="showPage('apropos')">À propos</button></li>
+        <li class="nav-actions" style="margin-left:1rem;">
+          <span class="user-pill" id="userPill">Client</span>
+          <button class="theme-toggle" onclick="toggleTheme()" title="Changer de thème">
+            <i class="fas fa-sun" id="themeIcon"></i>
+          </button>
+          <button class="login-btn" id="loginBtn" onclick="showLogin()" title="Connexion">
+            <i class="fas fa-user"></i>
+          </button>
+          <button class="logout-btn" id="logoutBtn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Déconnexion
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- LOGIN MODAL -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-box">
+      <h2><i class="fas fa-lock"></i> Connexion Client</h2>
+      <div class="form-group">
+        <label>Identifiant client</label>
+        <input type="text" id="loginId" placeholder="Ex: 18062026" />
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" id="loginPass" placeholder="••••••" />
+      </div>
+      <div class="login-error" id="loginError">Identifiant ou mot de passe incorrect.</div>
+      <button class="btn btn-primary" style="width:100%; margin-top:1rem;" onclick="doLogin()">
+        <i class="fas fa-sign-in-alt"></i> Se connecter
+      </button>
+      <button class="btn btn-secondary" style="width:100%; margin-top:0.5rem;" onclick="closeLogin()">
+        Annuler
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="accueil" class="page active">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <h1>SEN PHARMA</h1>
+          <p>La plateforme numérique de localisation et d'achat de médicaments dans la commune de Kaolack. Trouvez la pharmacie la plus proche, consultez les disponibilités et commandez vos médicaments en toute sécurité.</p>
+          <button class="hero-btn" onclick="showPage('pharmacies')">
+            <i class="fas fa-search-location"></i> Trouver une pharmacie
+          </button>
+          <br><br>
+          <img src="SENPHARMA.png" alt="Notre logo" class="hero-image-bottom" />
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <i class="fas fa-map-marked-alt"></i>
+          <h3>Géolocalisation</h3>
+          <p>Localisez en temps réel les 41 pharmacies de Kaolack et trouvez la plus proche de vous avec itinéraire routier.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-pills"></i>
+          <h3>Achat de médicaments</h3>
+          <p>Consultez le catalogue complet des médicaments, téléchargez votre ordonnance et payez par WAVE, Orange Money ou carte Visa.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-user-md"></i>
+          <h3>Téléconseil médical</h3>
+          <p>Accédez à des conseils médicaux fiables et discutez avec notre assistant intelligent disponible 24h/24.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Pharmacies de garde</h3>
+          <p>Identifiez rapidement les 5 à 10 pharmacies ouvertes 24h/24 pour vos urgences médicales nocturnes.</p>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:3rem;">
+        <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800" alt="Médicaments" class="hero-image-bottom" style="max-width:600px; height:250px;" />
+      </div>
+    </section>
+
+    <!-- PHARMACIES -->
+    <section id="pharmacies" class="page">
+      <h1 class="page-title">Pharmacies de Kaolack</h1>
+      <p class="page-subtitle">41 pharmacies répertoriées avec horaires, localisation et accès aux médicaments</p>
+      <div class="pharmacy-grid" id="pharmacyGrid"></div>
+    </section>
+
+    <!-- MEDICAMENTS -->
+    <section id="medicaments" class="page">
+      <div class="meds-container">
+        <div class="meds-header">
+          <div>
+            <h1 class="page-title" id="medsTitle">Médicaments</h1>
+            <p class="page-subtitle" id="medsSubtitle">Sélectionnez vos médicaments ou importez votre ordonnance</p>
+          </div>
+          <button class="btn btn-secondary" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i> Retour
+          </button>
+        </div>
+
+        <div class="ordonnance-section">
+          <h3><i class="fas fa-file-prescription"></i> Ordonnance médicale</h3>
+          <p>Vous avez une ordonnance ? Importez-la ou scannez-la pour une commande rapide.</p>
+          <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Cliquez pour importer ou scanner votre ordonnance</p>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" onchange="handleFileUpload(this)" />
+          <p style="color:var(--text-muted); font-size:0.85rem;">Formats acceptés : JPG, PNG, PDF</p>
+        </div>
+
+        <h3 style="margin-bottom:1rem; color:var(--accent);"><i class="fas fa-pills"></i> Catalogue des médicaments</h3>
+        <div class="meds-tabs" id="medsTabs"></div>
+        <div class="meds-list" id="medsList"></div>
+      </div>
+
+      <div class="cart-summary" id="cartSummary">
+        <h4><i class="fas fa-shopping-cart"></i> Votre sélection <span id="cartCount">0</span></h4>
+        <div id="cartItems" style="max-height:150px; overflow-y:auto; margin-bottom:1rem;"></div>
+        <div class="cart-total" id="cartTotal">0 FCFA</div>
+        <button class="btn btn-primary" style="width:100%;" onclick="showPayment()">
+          <i class="fas fa-credit-card"></i> Procéder au paiement
+        </button>
+      </div>
+    </section>
+
+    <!-- CARTES -->
+    <section id="cartes" class="page">
+      <h1 class="page-title">Cartes interactives</h1>
+      <p class="page-subtitle">Visualisations géospatiales des pharmacies de Kaolack</p>
+
+      <div class="carte-section">
+        <h2><i class="fas fa-map-marker"></i> Carte de localisation des pharmacies de Kaolack</h2>
+        <iframe src="carte1_localisation.html" width="100%" height="550" style="border:none; border-radius:16px;" title="Localisation"></iframe>
+      </div>
+
+      <div class="carte-section">
+        <h2><i class="fas fa-chart-area"></i> Carte de densité des pharmacies</h2>
+        <iframe src="carte2_densite.html" width="100%" height="550" style="border:none; border-radius:16px;" title="Densité"></iframe>
+      </div>
+
+      <div class="carte-section">
+        <h2><i class="fas fa-walking"></i> Carte d'accessibilité des pharmacies</h2>
+        <iframe src="carte3_accessibilite.html" width="100%" height="550" style="border:none; border-radius:16px;" title="Accessibilité"></iframe>
+      </div>
+    </section>
+
+    <!-- ME LOCALISER -->
+    <section id="localiser" class="page">
+      <h1 class="page-title">Me localiser</h1>
+      <p class="page-subtitle">Localisez-vous et trouvez la pharmacie la plus proche avec itinéraire routier</p>
+
+      <div class="map-controls">
+        <button class="btn btn-primary" onclick="locateUser()">
+          <i class="fas fa-crosshairs"></i> Ma position
+        </button>
+        <button class="btn btn-secondary" onclick="toggleMapType()">
+          <i class="fas fa-globe"></i> <span id="mapTypeLabel">Vue Satellite</span>
+        </button>
+        <button class="btn btn-secondary" onclick="findNearest()">
+          <i class="fas fa-route"></i> Pharmacie la plus proche
+        </button>
+      </div>
+
+      <div id="map"></div>
+
+      <div class="map-info-panel" id="mapInfo" style="display:none;">
+        <div class="nearest-info">
+          <i class="fas fa-hospital-alt"></i>
+          <div>
+            <h4 id="nearestName">Pharmacie la plus proche</h4>
+            <p id="nearestDist">Distance : --</p>
+            <p id="nearestAddr">Adresse : --</p>
+            <p id="nearestTime">Durée estimée : --</p>
+            <button class="btn btn-meds" style="margin-top:0.5rem;" onclick="goToMedsFromMap()">
+              <i class="fas fa-pills"></i> Voir les médicaments
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELECONSEIL -->
+    <section id="teleconseil" class="page">
+      <h1 class="page-title">Téléconseil médical</h1>
+      <p class="page-subtitle">Conseils médicaux et assistance intelligente pour l'utilisation des médicaments</p>
+
+      <div class="conseil-grid">
+        <div class="conseil-card">
+          <i class="fas fa-clock"></i>
+          <h3>Heures de prise</h3>
+          <p>Respectez toujours les horaires indiqués sur votre ordonnance. Un intervalle régulier garantit l'efficacité du traitement et réduit les effets secondaires.</p>
+        </div>
+        <div class="conseil-card">
+          <i class="fas fa-glass-water"></i>
+          <h3>Prise avec de l'eau</h3>
+          <p>La majorité des médicaments doivent être avalés avec un grand verre d'eau. Évitez le jus de pamplemousse qui interagit avec plusieurs traitements.</p>
+        </div>
+        <div class="conseil-card">
+          <i class="fas fa-temperature-high"></i>
+          <h3>Conservation</h3>
+          <p>Conservez vos médicaments à l'abri de la chaleur et de l'humidité. La salle de bain n'est pas recommandée. Vérifiez la date de péremption.</p>
+        </div>
+        <div class="conseil-card">
+          <i class="fas fa-ban"></i>
+          <h3>Automédication</h3>
+          <p>Ne vous automédiquez pas. Consultez toujours un médecin ou un pharmacien avant de prendre un nouveau médicament, surtout en cas de grossesse ou d'allaitement.</p>
+        </div>
+        <div class="conseil-card">
+          <i class="fas fa-pills"></i>
+          <h3>Antibiotiques</h3>
+          <p>Terminez toujours votre traitement antibiotique même si vous vous sentez mieux. L'arrêt prématuré favorise la résistance bactérienne.</p>
+        </div>
+        <div class="conseil-card">
+          <i class="fas fa-child"></i>
+          <h3>Médicaments pour enfants</h3>
+          <p>Utilisez toujours la seringue ou le gobelet doseur fourni. Ne donnez jamais de médicament adulte à un enfant sans avis médical.</p>
+        </div>
+        <div class="conseil-card">
+          <i class="fas fa-wine-bottle"></i>
+          <h3>Interactions alcool</h3>
+          <p>L'alcool peut annuler l'effet de certains médicaments ou provoquer des effets secondaires graves. Évitez sa consommation pendant le traitement.</p>
+        </div>
+        <div class="conseil-card">
+          <i class="fas fa-allergies"></i>
+          <h3>Allergies</h3>
+          <p>Signalez systématiquement vos allergies au pharmacien. Lisez la notice pour connaître les excipients et substances actives.</p>
+        </div>
+      </div>
+
+      <h2 style="text-align:center; margin: 3rem 0 1.5rem; color:var(--accent);">
+        <i class="fas fa-robot"></i> Assistant SEN PHARMA (IA)
+      </h2>
+
+      <div class="chatbot-container">
+        <div class="chatbot-header">
+          <i class="fas fa-robot"></i>
+          <div>
+            <h3>Assistant IA SEN PHARMA</h3>
+            <p style="font-size:0.8rem; opacity:0.8;">Propulsé par intelligence artificielle — Posez vos questions</p>
+          </div>
+          <button class="btn btn-secondary" style="width:auto; padding:0.5rem 1rem;" onclick="speakLast()">
+            <i class="fas fa-volume-up"></i> Lire
+          </button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+          <div class="chat-message bot">
+            Bonjour ! Je suis l'assistant intelligent de SEN PHARMA. Je peux vous aider sur les médicaments, les pharmacies de Kaolack, les horaires de garde, et vos symptômes. Comment puis-je vous assister aujourd'hui ?
+            <button class="read-btn" onclick="speakText(this.parentElement.innerText.replace(' Écouter','').trim())"><i class="fas fa-play"></i> Écouter</button>
+          </div>
+        </div>
+        <div class="chatbot-input">
+          <input type="text" id="chatInput" placeholder="Écrivez votre question..." onkeypress="if(event.key==='Enter') sendChat()" />
+          <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="apropos" class="page">
+      <div class="about-hero">
+        <h2><i class="fas fa-bullseye"></i> Objectif de SEN PHARMA</h2>
+        <p>SEN PHARMA est une plateforme numérique innovante dédiée à la géolocalisation des pharmacies et à la facilitation de l'achat de médicaments dans la commune de Kaolack. Notre mission est de rendre l'accès aux soins plus rapide, plus simple et plus sûr pour tous les habitants et visiteurs de la commune. Grâce à la géomatique et aux technologies modernes, nous connectons les patients aux pharmacies en temps réel.</p>
+      </div>
+
+      <h2 style="text-align:center; margin-bottom:1rem; color:var(--accent);">
+        <i class="fas fa-users"></i> Notre équipe
+      </h2>
+      <p style="text-align:center; color:var(--text-muted); margin-bottom:2rem;">
+        Étudiants de la Promotion 5 en Géomatique et Climatologie (P5 GC)
+      </p>
+
+      <div class="team-grid">
+        <div class="team-card"><div class="avatar">MB</div><h4>Mairame BA</h4><span>Étudiante P5 GC</span></div>
+        <div class="team-card"><div class="avatar">FCB</div><h4>Fatoumata Cossa BALDE</h4><span>Étudiante P5 GC</span></div>
+        <div class="team-card"><div class="avatar">AB</div><h4>Amadou BARRY</h4><span>Étudiant P5 GC</span></div>
+        <div class="team-card"><div class="avatar">IB</div><h4>Ibrahima BARRY</h4><span>Étudiant P5 GC</span></div>
+        <div class="team-card"><div class="avatar">MCB</div><h4>Mamadou Chérif BARRY</h4><span>Étudiant P5 GC</span></div>
+        <div class="team-card"><div class="avatar">MG</div><h4>Moustapha GUEYE</h4><span>Étudiant P5 GC</span></div>
+        <div class="team-card"><div class="avatar">MN</div><h4>Malick NDOUR</h4><span>Étudiant P5 GC</span></div>
+        <div class="team-card"><div class="avatar">DENS</div><h4>Djigueno Elisa Nicole SENGHOR</h4><span>Étudiante P5 GC</span></div>
+        <div class="team-card"><div class="avatar">PIT</div><h4>Papa Ibrahima THIAM</h4><span>Étudiant P5 GC</span></div>
+      </div>
+
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <div><h4>Téléphone</h4><p>+221 76 366 20 55</p></div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div><h4>Email</h4><p>senpharma_geoussein@gmail.com</p></div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div><h4>Localisation</h4><p>Kaolack, Sénégal</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="admin" class="page">
+      <div class="admin-panel">
+        <h1 class="page-title"><i class="fas fa-lock"></i> Espace Administrateur</h1>
+        <p class="page-subtitle">Tableau de bord de gestion SEN PHARMA</p>
+
+        <div class="admin-stats">
+          <div class="stat-card"><h3>41</h3><p>Pharmacies enregistrées</p></div>
+          <div class="stat-card"><h3>5</h3><p>Pharmacies de garde 24h</p></div>
+          <div class="stat-card"><h3>128</h3><p>Médicaments référencés</p></div>
+          <div class="stat-card"><h3>0</h3><p>Commandes aujourd'hui</p></div>
+        </div>
+
+        <h3 style="margin-bottom:1rem; color:var(--accent);">Liste des pharmacies</h3>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr><th>N°</th><th>Nom</th><th>Quartier</th><th>Responsable</th><th>Téléphone</th><th>Personnel</th><th>24h/24</th></tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p><span class="highlight">SEN PHARMA</span> &copy; 2026 Tous droits réservés</p>
+      <p>Conception : <span class="highlight">Groupe 2 P5 GC</span> | Contact : +221 76 366 20 55 / senpharma_geoussein@gmail.com</p>
+      <p style="margin-top:0.5rem; font-size:0.8rem;">Plateforme de géolocalisation et d'achat de médicaments à Kaolack</p>
+    </div>
+  </footer>
+
+  <!-- PAYMENT MODAL -->
+  <div class="payment-modal" id="paymentModal">
+    <div class="payment-box">
+      <h2><i class="fas fa-credit-card"></i> Paiement</h2>
+      <p style="text-align:center; color:var(--text-muted); margin-bottom:1.5rem;">Montant total : <span id="payTotal" style="color:var(--accent); font-weight:700; font-size:1.3rem;">0 FCFA</span></p>
+
+      <div class="payment-methods">
+        <div class="pay-method" onclick="selectPayment(this, 'wave')">
+          <i class="fas fa-mobile-alt" style="color:#0057b8;"></i>
+          <div class="pay-method-info"><h4>WAVE</h4><p>Paiement mobile sécurisé</p></div>
+        </div>
+        <div class="pay-method" onclick="selectPayment(this, 'om')">
+          <i class="fas fa-mobile-alt" style="color:#ff6600;"></i>
+          <div class="pay-method-info"><h4>Orange Money</h4><p>Transfert instantané</p></div>
+        </div>
+        <div class="pay-method" onclick="selectPayment(this, 'visa')">
+          <i class="fas fa-credit-card" style="color:#1a1f71;"></i>
+          <div class="pay-method-info"><h4>Carte Visa</h4><p>Paiement par carte bancaire</p></div>
+        </div>
+      </div>
+
+      <div id="paymentForm">
+        <div class="form-group">
+          <label>Nom complet</label>
+          <input type="text" placeholder="Votre nom et prénom" />
+        </div>
+        <div class="form-group">
+          <label>Téléphone / Numéro de carte</label>
+          <input type="text" placeholder="Ex: 77 XXX XX XX" />
+        </div>
+      </div>
+
+      <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+        <button class="btn btn-secondary" style="flex:1;" onclick="closePayment()">Annuler</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="processPayment()">
+          <i class="fas fa-check"></i> Valider le paiement
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // ==================== DONNÉES ====================
+    const pharmacies = [
+      {id:1, nom:"Tokio Ndiolefen", quartier:"ABATTOIR NDIOLEFEN", responsable:"Dr Aliou Dia", tel:"78 501 38 60", personnel:6, lng:-16.062808, lat:14.139045, garde:false},
+      {id:2, nom:"Kaolackoise", quartier:"BONGRE 1", responsable:"Dr Mbaye Gueye", tel:"77 553 54 14", personnel:8, lng:-16.086915, lat:14.146983, garde:true},
+      {id:3, nom:"Coumba Ndoffene Diouf", quartier:"BONGRE 2", responsable:"Dr Khar Diouf", tel:"77 450 01 55", personnel:7, lng:-16.091148, lat:14.146964, garde:false},
+      {id:4, nom:"Bodian", quartier:"BOUSTANE", responsable:"", tel:"", personnel:0, lng:-16.084212, lat:14.16325, garde:false},
+      {id:5, nom:"Yaye Mbossé Diallo", quartier:"CAMP DES GARDES", responsable:"", tel:"", personnel:0, lng:-16.108081, lat:14.155981, garde:false},
+      {id:6, nom:"Maguette Beye", quartier:"DIALEGNE", responsable:"Dr Mamadou Ndiaye", tel:"77 650 52 45", personnel:7, lng:-16.068701, lat:14.145076, garde:false},
+      {id:7, nom:"Pape Dame Ndiaye", quartier:"DIALEGNE", responsable:"Dr Fatou Ndiaye", tel:"33 941 71 71", personnel:5, lng:-16.068751, lat:14.151865, garde:false},
+      {id:8, nom:"Afourou", quartier:"KABATOKI", responsable:"", tel:"", personnel:0, lng:-16.139349, lat:14.172641, garde:false},
+      {id:9, nom:"Baraka", quartier:"KASNACK", responsable:"Dr Maleye Diagne", tel:"77 567 25 97", personnel:7, lng:-16.080813, lat:14.141876, garde:true},
+      {id:10, nom:"Marché Bu Ndao", quartier:"KASNACK", responsable:"Dr Samb", tel:"77 701 60 15", personnel:9, lng:-16.081776, lat:14.147685, garde:false},
+      {id:11, nom:"Mbosse", quartier:"KASNACK", responsable:"Dr Oumar Tall", tel:"77 564 78 70", personnel:3, lng:-16.076317, lat:14.145268, garde:false},
+      {id:12, nom:"Naby", quartier:"KASNACK", responsable:"Dr Ismaila Mayaro", tel:"33 936 30 26", personnel:3, lng:-16.083494, lat:14.142578, garde:false},
+      {id:13, nom:"Sine", quartier:"KASNACK", responsable:"Dr Souleymane Ba", tel:"77 243 11 11", personnel:13, lng:-16.079213, lat:14.138556, garde:true},
+      {id:14, nom:"Boubakh", quartier:"LEONA", responsable:"Dr Assane Touré", tel:"33 941 28 29", personnel:8, lng:-16.073985, lat:14.137983, garde:false},
+      {id:15, nom:"El-Hadj Abdoulaye Niass", quartier:"LEONA", responsable:"Dr Mouhamadou El Hady Niass", tel:"", personnel:0, lng:-16.076603, lat:14.135051, garde:false},
+      {id:16, nom:"El-Hadj Ahmed Gora Diop", quartier:"LEONA", responsable:"Dr Mouhamed Moctar Sow", tel:"", personnel:0, lng:-16.077781, lat:14.137342, garde:false},
+      {id:17, nom:"Elh Daouda Dia", quartier:"LEONA", responsable:"Dr Elh Abdoulaye Dieye", tel:"77 450 01 35", personnel:5, lng:-16.076544, lat:14.136416, garde:false},
+      {id:18, nom:"Mame Diarra Bousso Mbacke", quartier:"LEONA", responsable:"Dr Makhoudia Gueye", tel:"77 635 23 73", personnel:1, lng:-16.072374, lat:14.134103, garde:false},
+      {id:19, nom:"Minebare", quartier:"LEONA", responsable:"Dr Mouhamadou Moctar Sar", tel:"77 553 53 77", personnel:9, lng:-16.077548, lat:14.137162, garde:false},
+      {id:20, nom:"Moulaye Abdel Aziz", quartier:"LEONA", responsable:"Dr Djim Ndao Thiam", tel:"78 585 01 62", personnel:4, lng:-16.072174, lat:14.138895, garde:false},
+      {id:21, nom:"Principale", quartier:"LEONA", responsable:"Dr Khar Diouf", tel:"77 914 63 43", personnel:5, lng:-16.074319, lat:14.139943, garde:true},
+      {id:22, nom:"Rasululah", quartier:"LEONA", responsable:"Dr Ciré Dieng", tel:"77 306 09 60", personnel:4, lng:-16.073081, lat:14.136739, garde:false},
+      {id:23, nom:"Saloum", quartier:"LEONA", responsable:"Dr Mamadou Seck", tel:"77 577 05 56", personnel:8, lng:-16.073481, lat:14.135192, garde:false},
+      {id:24, nom:"Village Artisanal", quartier:"LEONA", responsable:"Dr Mamadou Ka", tel:"77 304 12 22", personnel:10, lng:-16.076359, lat:14.140458, garde:false},
+      {id:25, nom:"Al Fayda", quartier:"MEDINA BAYE", responsable:"Dr Assane Diouf", tel:"77 506 71 46", personnel:6, lng:-16.067974, lat:14.158007, garde:false},
+      {id:26, nom:"Cheikh Al Islam", quartier:"MEDINA BAYE", responsable:"Dr Pape Moustapha Fall", tel:"77 556 05 62", personnel:5, lng:-16.065802, lat:14.161136, garde:false},
+      {id:27, nom:"Fatoumata Zahara", quartier:"MEDINA BAYE", responsable:"Dr Fatou Ousmane Niass", tel:"33 941 74 91", personnel:7, lng:-16.06203, lat:14.163033, garde:false},
+      {id:28, nom:"Mame Ibrahima Fall", quartier:"MEDINA BAYE", responsable:"", tel:"", personnel:0, lng:-16.061993, lat:14.166902, garde:false},
+      {id:29, nom:"Medina Baye", quartier:"MEDINA BAYE", responsable:"Dr Moustapha Dia", tel:"33 941 10 22", personnel:7, lng:-16.065338, lat:14.159031, garde:true},
+      {id:30, nom:"Noirot", quartier:"NDANGUANE", responsable:"", tel:"", personnel:0, lng:-16.070823, lat:14.133215, garde:false},
+      {id:31, nom:"Boulevard", quartier:"NDAR BU NDAO", responsable:"Dr Mamadou Saliou Diallo", tel:"77 514 65 37", personnel:5, lng:-16.068478, lat:14.139002, garde:false},
+      {id:32, nom:"Ngane", quartier:"NGANE", responsable:"Dr Mor Dieng", tel:"77 834 33 10", personnel:3, lng:-16.074827, lat:14.175054, garde:false},
+      {id:33, nom:"Passoire", quartier:"NON RENSEIGNÉ", responsable:"", tel:"", personnel:0, lng:-16.075727, lat:14.153841, garde:false},
+      {id:34, nom:"Carrefour Occas", quartier:"OCCAS", responsable:"Dr Michael Diouf", tel:"77 566 63 61", personnel:7, lng:-16.079943, lat:14.16553, garde:false},
+      {id:35, nom:"Parcelles Assainies", quartier:"PARCELLES ASSAINIES", responsable:"Dr Masaer Ngom", tel:"77 698 35 21", personnel:7, lng:-16.099294, lat:14.159005, garde:false},
+      {id:36, nom:"Sokhna Diarra", quartier:"SAM", responsable:"Dr Cheikh Tidiane Tall", tel:"77 941 17 17", personnel:6, lng:-16.075149, lat:14.164774, garde:false},
+      {id:37, nom:"Imam Hassan Cissé", quartier:"SARA", responsable:"Dr Ibrahima Diop", tel:"77 488 95 95", personnel:6, lng:-16.088385, lat:14.152265, garde:false},
+      {id:38, nom:"Matlabu Chifai", quartier:"SARA", responsable:"Dr Alioune Seck", tel:"77 859 33 65", personnel:5, lng:-16.091999, lat:14.154382, garde:false},
+      {id:39, nom:"Sidi Kharachi", quartier:"SARA", responsable:"Dr Maleye Diagne", tel:"78 633 43 98", personnel:3, lng:-16.08326, lat:14.151845, garde:false},
+      {id:40, nom:"Sarra Ndigue Faye", quartier:"SARRA", responsable:"", tel:"", personnel:0, lng:-16.099323, lat:14.159267, garde:false},
+      {id:41, nom:"Du Lycée", quartier:"TABANGOYE", responsable:"Dr Alioune Badara Ndiaye", tel:"77 443 49 75", personnel:3, lng:-16.075773, lat:14.157575, garde:false}
+    ];
+
+    const medicaments = {
+      "Analgésiques": [
+        {nom:"Paracétamol 500mg", prix:350, desc:"Comprimé"},
+        {nom:"Paracétamol 1g", prix:500, desc:"Comprimé effervescent"},
+        {nom:"Ibuprofène 400mg", prix:450, desc:"Comprimé pelliculé"},
+        {nom:"Ibuprofène 200mg", prix:300, desc:"Comprimé enfant"},
+        {nom:"Aspirine 500mg", prix:250, desc:"Comprimé"},
+        {nom:"Diclofénac 50mg", prix:600, desc:"Comprimé gastro-résistant"},
+        {nom:"Tramadol 50mg", prix:1200, desc:"Gélule (prescription)"},
+        {nom:"Morphine 10mg", prix:3500, desc:"Solution injectable (prescription)"},
+        {nom:"Codéine 30mg", prix:1800, desc:"Comprimé (prescription)"},
+        {nom:"Kétoprofène 100mg", prix:750, desc:"Comprimé"}
+      ],
+      "Antibiotiques": [
+        {nom:"Amoxicilline 500mg", prix:800, desc:"Gélule"},
+        {nom:"Amoxicilline 1g", prix:1200, desc:"Comprimé"},
+        {nom:"Augmentin 1g", prix:2500, desc:"Comprimé"},
+        {nom:"Azithromycine 500mg", prix:1500, desc:"Comprimé (3 jours)"},
+        {nom:"Ciprofloxacine 500mg", prix:1100, desc:"Comprimé"},
+        {nom:"Doxycycline 100mg", prix:900, desc:"Gélule"},
+        {nom:"Métronidazole 500mg", prix:700, desc:"Comprimé"},
+        {nom:"Érythromycine 500mg", prix:1000, desc:"Comprimé"},
+        {nom:"Céfalexine 500mg", prix:1300, desc:"Gélule"},
+        {nom:"Clarithromycine 500mg", prix:2200, desc:"Comprimé"}
+      ],
+      "Antipaludéens": [
+        {nom:"Artéméther-Luméfantrine 20/120mg", prix:1500, desc:"Comprimé (Coartem)"},
+        {nom:"Artésunate 50mg", prix:2000, desc:"Comprimé"},
+        {nom:"Quinine 300mg", prix:1800, desc:"Comprimé"},
+        {nom:"Malarone (Atovaquone-Proguanil)", prix:8500, desc:"Comprimé"},
+        {nom:"Primaquine 15mg", prix:1200, desc:"Comprimé"},
+        {nom:"Sulfadoxine-Pyriméthamine", prix:800, desc:"Comprimé (Fansidar)"},
+        {nom:"Artésunate injectable", prix:4500, desc:"Ampoule"},
+        {nom:"Amodiaquine 200mg", prix:600, desc:"Comprimé"}
+      ],
+      "Anti-inflammatoires": [
+        {nom:"Prednisone 5mg", prix:550, desc:"Comprimé"},
+        {nom:"Prednisone 20mg", prix:900, desc:"Comprimé"},
+        {nom:"Dexaméthasone 4mg", prix:700, desc:"Comprimé"},
+        {nom:"Hydrocortisone 100mg", prix:1500, desc:"Poudre injectable"},
+        {nom:"Méthotrexate 2.5mg", prix:3500, desc:"Comprimé (spécialité)"},
+        {nom:"Célécoxib 200mg", prix:2800, desc:"Gélule"}
+      ],
+      "Antihistaminiques": [
+        {nom:"Loratadine 10mg", prix:400, desc:"Comprimé"},
+        {nom:"Cétirizine 10mg", prix:450, desc:"Comprimé"},
+        {nom:"Diphénhydramine 25mg", prix:350, desc:"Comprimé"},
+        {nom:"Chlorphéniramine 4mg", prix:300, desc:"Comprimé"},
+        {nom:"Fexofénadine 180mg", prix:1200, desc:"Comprimé"},
+        {nom:"Prométhazine 25mg", prix:500, desc:"Comprimé"}
+      ],
+      "Antidiabétiques": [
+        {nom:"Metformine 500mg", prix:600, desc:"Comprimé"},
+        {nom:"Metformine 850mg", prix:800, desc:"Comprimé"},
+        {nom:"Glibenclamide 5mg", prix:450, desc:"Comprimé"},
+        {nom:"Glimepiride 2mg", prix:1500, desc:"Comprimé"},
+        {nom:"Insuline NPH", prix:5500, desc:"Flacon 10ml"},
+        {nom:"Insuline Rapide", prix:6000, desc:"Stylo prérempli"},
+        {nom:"Sitagliptine 100mg", prix:8500, desc:"Comprimé"},
+        {nom:"Empagliflozine 10mg", prix:12000, desc:"Comprimé"}
+      ],
+      "Cardiovasculaires": [
+        {nom:"Amlodipine 5mg", prix:500, desc:"Comprimé"},
+        {nom:"Amlodipine 10mg", prix:700, desc:"Comprimé"},
+        {nom:"Captopril 25mg", prix:600, desc:"Comprimé"},
+        {nom:"Enalapril 20mg", prix:900, desc:"Comprimé"},
+        {nom:"Losartan 50mg", prix:1100, desc:"Comprimé"},
+        {nom:"Aténolol 50mg", prix:400, desc:"Comprimé"},
+        {nom:"Simvastatine 20mg", prix:1000, desc:"Comprimé"},
+        {nom:"Atorvastatine 20mg", prix:1800, desc:"Comprimé"},
+        {nom:"Warfarine 5mg", prix:800, desc:"Comprimé"},
+        {nom:"Acide acétylsalicylique 75mg", prix:350, desc:"Comprimé (cardio)"}
+      ],
+      "Digestifs": [
+        {nom:"Oméprazole 20mg", prix:600, desc:"Gélule gastro-résistante"},
+        {nom:"Oméprazole 40mg", prix:900, desc:"Gélule"},
+        {nom:"Esméprazole 40mg", prix:1500, desc:"Comprimé"},
+        {nom:"Ranitidine 150mg", prix:500, desc:"Comprimé"},
+        {nom:"Dompéridone 10mg", prix:450, desc:"Comprimé"},
+        {nom:"Métopimazine 7.5mg", prix:700, desc:"Comprimé (Vogalène)"},
+        {nom:"Smecta 3g", prix:600, desc:"Poudre suspension"},
+        {nom:"Lopéramide 2mg", prix:400, desc:"Gélule (Imodium)"},
+        {nom:"Sachets réhydratation ORS", prix:250, desc:"Sachet ORS"},
+        {nom:"Lactulose 10g/15ml", prix:1800, desc:"Sirop 200ml"}
+      ],
+      "Vitamines & Suppléments": [
+        {nom:"Vitamine C 500mg", prix:350, desc:"Comprimé effervescent"},
+        {nom:"Vitamine D3 1000 UI", prix:1200, desc:"Comprimé"},
+        {nom:"Vitamine B Complex", prix:800, desc:"Comprimé"},
+        {nom:"Fer + Acide folique", prix:600, desc:"Comprimé"},
+        {nom:"Calcium 500mg + Vit D3", prix:900, desc:"Comprimé"},
+        {nom:"Magnésium 300mg", prix:750, desc:"Comprimé effervescent"},
+        {nom:"Zinc 20mg", prix:500, desc:"Comprimé"},
+        {nom:"Oméga-3 1000mg", prix:2500, desc:"Gélule"},
+        {nom:"Multivitamines enfants", prix:1500, desc:"Sirop 100ml"},
+        {nom:"Spiruline 500mg", prix:2000, desc:"Comprimé"}
+      ],
+      "Dermatologie": [
+        {nom:"Clotrimazole 1% crème", prix:800, desc:"Tube 20g"},
+        {nom:"Miconazole 2% crème", prix:900, desc:"Tube 30g"},
+        {nom:"Hydrocortisone 1% crème", prix:700, desc:"Tube 15g"},
+        {nom:"Bétaméthasone 0.05% crème", prix:1100, desc:"Tube 30g"},
+        {nom:"Acide salicylique 10%", prix:600, desc:"Solution"},
+        {nom:"Peroxyde de benzoyle 5% gel", prix:1200, desc:"Tube 40g"},
+        {nom:"Érythromycine 4% solution", prix:1500, desc:"Flacon 30ml"},
+        {nom:"Lotion calamine", prix:500, desc:"Flacon 100ml"},
+        {nom:"Pommade antibiotique (Fucidine)", prix:1800, desc:"Tube 15g"},
+        {nom:"Crème hydratante E45", prix:2200, desc:"Pot 250g"}
+      ],
+      "Pédiatrie": [
+        {nom:"Paracétamol suspension 120mg/5ml", prix:400, desc:"Flacon 60ml"},
+        {nom:"Ibuprofène suspension 100mg/5ml", prix:500, desc:"Flacon 100ml"},
+        {nom:"Amoxicilline suspension 250mg/5ml", prix:900, desc:"Flacon 60ml"},
+        {nom:"Vitamine D3 gouttes", prix:1200, desc:"Flacon 10ml"},
+        {nom:"Fer gouttes", prix:800, desc:"Flacon 30ml"},
+        {nom:"Sérum physiologique", prix:300, desc:"Unidoses x10"},
+        {nom:"Glycérine suppositoire bébé", prix:250, desc:"Boîte de 10"},
+        {nom:"Eau de Dalibour", prix:600, desc:"Flacon 100ml"},
+        {nom:"Colicure (siméthicone)", prix:1500, desc:"Gouttes 30ml"},
+        {nom:"Zinc gouttes 10mg", prix:700, desc:"Flacon 20ml"}
+      ],
+      "Ophtalmologie": [
+        {nom:"Gentamicine collyre 0.3%", prix:900, desc:"Flacon 5ml"},
+        {nom:"Tobramycine collyre 0.3%", prix:1100, desc:"Flacon 5ml"},
+        {nom:"Ciprofloxacine collyre 0.3%", prix:1000, desc:"Flacon 5ml"},
+        {nom:"Dexaméthasone + Tobramycine", prix:1800, desc:"Collyre 5ml"},
+        {nom:"Pommade lacrymale", prix:1200, desc:"Tube 5g"},
+        {nom:"Artelac (larmes artificielles)", prix:2500, desc:"Collyre 10ml"},
+        {nom:"Atropine collyre 1%", prix:1500, desc:"Flacon 5ml"},
+        {nom:"Pilocarpine collyre 2%", prix:1300, desc:"Flacon 5ml"}
+      ],
+      "ORL": [
+        {nom:"Otipax (antibiotique + anti-inflammatoire)", prix:1800, desc:"Gouttes auriculaires"},
+        {nom:"Cerulyse (acide acétique)", prix:900, desc:"Gouttes auriculaires 10ml"},
+        {nom:"Xylométazoline 0.05%", prix:700, desc:"Spray nasal"},
+        {nom:"Naphazoline collyre", prix:600, desc:"Flacon 10ml"},
+        {nom:"Bicarbonate de sodium 10%", prix:500, desc:"Gouttes auriculaires"}
+      ]
+    };
+
+    // ==================== ÉTAT GLOBAL ====================
+    let currentPage = 'accueil';
+    let previousPage = 'accueil';
+    let currentPharmacy = null;
+    let cart = [];
+    let map = null;
+    let userMarker = null;
+    let routeLayer = null;
+    let isSatellite = false;
+    let selectedPayment = null;
+    let isLoggedIn = false;
+    const API_CHAT_URL = '/api/chat'; // Endpoint backend IA
+
+    // ==================== THÈME ====================
+    function initTheme() {
+      const saved = localStorage.getItem('senpharma_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+      updateThemeIcon(saved);
+    }
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('senpharma_theme', next);
+      updateThemeIcon(next);
+    }
+    function updateThemeIcon(theme) {
+      const icon = document.getElementById('themeIcon');
+      icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    }
+
+    // ==================== CONNEXION ====================
+    function showLogin() {
+      document.getElementById('loginModal').classList.add('show');
+      document.getElementById('loginError').classList.remove('show');
+    }
+    function closeLogin() {
+      document.getElementById('loginModal').classList.remove('show');
+    }
+    function doLogin() {
+      const id = document.getElementById('loginId').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
+      if (id === '18062026' && pass === 'ussein') {
+        isLoggedIn = true;
+        localStorage.setItem('senpharma_user', JSON.stringify({id, name: 'Client'}));
+        closeLogin();
+        updateAuthUI();
+        alert('Connexion réussie ! Bienvenue sur SEN PHARMA.');
+      } else {
+        document.getElementById('loginError').classList.add('show');
+      }
+    }
+    function logout() {
+      isLoggedIn = false;
+      localStorage.removeItem('senpharma_user');
+      updateAuthUI();
+      showPage('accueil');
+    }
+    function updateAuthUI() {
+      const user = JSON.parse(localStorage.getItem('senpharma_user') || 'null');
+      const loginBtn = document.getElementById('loginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const userPill = document.getElementById('userPill');
+      if (user) {
+        isLoggedIn = true;
+        loginBtn.style.display = 'none';
+        logoutBtn.classList.add('show');
+        userPill.classList.add('show');
+        userPill.textContent = 'Client #' + user.id;
+      } else {
+        loginBtn.style.display = 'flex';
+        logoutBtn.classList.remove('show');
+        userPill.classList.remove('show');
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    function showPage(pageId) {
+      if (pageId === 'admin') {
+        if (!isLoggedIn) { alert('Veuillez vous connecter pour accéder à l\'administration.'); showLogin(); return; }
+        const code = prompt("Code d'accès admin :");
+        if (code !== 'admin2025') { alert('Accès refusé'); return; }
+      }
+
+      previousPage = currentPage;
+      currentPage = pageId;
+
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      if (pageId !== 'medicaments' && pageId !== 'admin') {
+        const idx = ['accueil','pharmacies','cartes','localiser','teleconseil','apropos'].indexOf(pageId);
+        if (idx >= 0) document.querySelectorAll('.nav-link')[idx].classList.add('active');
+      }
+
+      document.getElementById('navMenu').classList.remove('open');
+      window.scrollTo(0,0);
+
+      if (pageId === 'pharmacies') renderPharmacies();
+      if (pageId === 'localiser') setTimeout(initMap, 100);
+      if (pageId === 'medicaments') renderMedicaments();
+      if (pageId === 'admin') renderAdminTable();
+    }
+
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('open');
+    }
+    function goBack() {
+      showPage(previousPage);
+    }
+
+    // ==================== PHARMACIES ====================
+    function renderPharmacies() {
+      const grid = document.getElementById('pharmacyGrid');
+      grid.innerHTML = pharmacies.map(p => {
+        const badgeClass = p.garde ? 'badge-24h' : 'badge-standard';
+        const badgeText = p.garde ? '24h/24' : '8h - 21h';
+        return `
+        <div class="pharmacy-card">
+          <span class="pharmacy-badge ${badgeClass}">${badgeText}</span>
+          <div class="pharmacy-name">${p.nom}</div>
+          <div class="pharmacy-detail"><i class="fas fa-map-marker-alt"></i> ${p.quartier}</div>
+          ${p.responsable ? `<div class="pharmacy-detail"><i class="fas fa-user-md"></i> ${p.responsable}</div>` : ''}
+          ${p.tel ? `<div class="pharmacy-detail"><i class="fas fa-phone"></i> ${p.tel}</div>` : ''}
+          ${p.personnel ? `<div class="pharmacy-detail"><i class="fas fa-users"></i> ${p.personnel} employés</div>` : ''}
+          <div class="pharmacy-actions">
+            <button class="btn btn-secondary" onclick="showPage('localiser'); setTimeout(()=>focusPharmacy(${p.id}),500)">
+              <i class="fas fa-location-arrow"></i> Localiser
+            </button>
+            <button class="btn btn-meds" onclick="openMeds(${p.id})">
+              <i class="fas fa-pills"></i> Médicaments
+            </button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function openMeds(pharmacyId) {
+      currentPharmacy = pharmacies.find(p => p.id === pharmacyId);
+      showPage('medicaments');
+    }
+
+    // ==================== MÉDICAMENTS ====================
+    function renderMedicaments() {
+      const title = document.getElementById('medsTitle');
+      const sub = document.getElementById('medsSubtitle');
+      if (currentPharmacy) {
+        title.innerHTML = `<i class="fas fa-pills"></i> Médicaments — ${currentPharmacy.nom}`;
+        sub.textContent = currentPharmacy.quartier + ' | ' + (currentPharmacy.responsable || 'Non renseigné');
+      } else {
+        title.innerHTML = `<i class="fas fa-pills"></i> Catalogue des médicaments`;
+        sub.textContent = 'Sélectionnez vos médicaments ou importez votre ordonnance';
+      }
+
+      const tabs = document.getElementById('medsTabs');
+      const categories = Object.keys(medicaments);
+      tabs.innerHTML = categories.map((cat, i) => 
+        `<button class="med-tab ${i===0?'active':''}" onclick="switchMedTab('${cat}', this)">${cat}</button>`
+      ).join('');
+
+      renderMedList(categories[0]);
+    }
+
+    function switchMedTab(cat, btn) {
+      document.querySelectorAll('.med-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderMedList(cat);
+    }
+
+    function renderMedList(category) {
+      const list = document.getElementById('medsList');
+      const meds = medicaments[category] || [];
+      list.innerHTML = meds.map((med, idx) => {
+        const key = category + '-' + idx;
+        const selected = cart.some(c => c.key === key);
+        return `
+          <div class="med-item ${selected ? 'selected' : ''}" onclick="toggleMed('${category}', ${idx}, this)">
+            <div class="med-info">
+              <h4>${med.nom}</h4>
+              <span>${med.desc}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:1rem;">
+              <div class="med-price">${med.prix} FCFA</div>
+              <div class="med-check"><i class="fas fa-check"></i></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function toggleMed(cat, idx, el) {
+      const key = cat + '-' + idx;
+      const med = medicaments[cat][idx];
+      const existing = cart.findIndex(c => c.key === key);
+
+      if (existing >= 0) {
+        cart.splice(existing, 1);
+        el.classList.remove('selected');
+      } else {
+        cart.push({key: key, nom: med.nom, prix: med.prix, category: cat});
+        el.classList.add('selected');
+      }
+      updateCart();
+    }
+
+    function updateCart() {
+      const summary = document.getElementById('cartSummary');
+      const count = document.getElementById('cartCount');
+      const items = document.getElementById('cartItems');
+      const total = document.getElementById('cartTotal');
+
+      if (cart.length === 0) {
+        summary.classList.remove('show');
+        return;
+      }
+
+      summary.classList.add('show');
+      count.textContent = cart.length;
+      items.innerHTML = cart.map(c => `
+        <div style="display:flex; justify-content:space-between; padding:0.3rem 0; font-size:0.85rem; border-bottom:1px solid var(--glass-border);">
+          <span>${c.nom}</span>
+          <span style="color:var(--accent);">${c.prix} FCFA</span>
+        </div>
+      `).join('');
+      const sum = cart.reduce((a,b) => a + b.prix, 0);
+      total.textContent = sum.toLocaleString() + ' FCFA';
+    }
+
+    function handleFileUpload(input) {
+      if (input.files && input.files[0]) {
+        alert('Ordonnance importée avec succès ! Notre équipe va traiter votre demande. Vous pouvez aussi sélectionner manuellement vos médicaments ci-dessous.');
+      }
+    }
+
+    function showPayment() {
+      if (cart.length === 0) { alert('Veuillez sélectionner au moins un médicament.'); return; }
+      const sum = cart.reduce((a,b) => a + b.prix, 0);
+      document.getElementById('payTotal').textContent = sum.toLocaleString() + ' FCFA';
+      document.getElementById('paymentModal').classList.add('show');
+    }
+
+    function closePayment() {
+      document.getElementById('paymentModal').classList.remove('show');
+      selectedPayment = null;
+      document.querySelectorAll('.pay-method').forEach(p => p.classList.remove('selected'));
+    }
+
+    function selectPayment(el, method) {
+      document.querySelectorAll('.pay-method').forEach(p => p.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedPayment = method;
+    }
+
+    function processPayment() {
+      if (!selectedPayment) { alert('Veuillez choisir un mode de paiement.'); return; }
+      const sum = cart.reduce((a,b) => a + b.prix, 0);
+      alert('Paiement de ' + sum.toLocaleString() + ' FCFA effectué avec succès via ' + selectedPayment.toUpperCase() + " ! Vous recevrez une confirmation par SMS. Merci d'utiliser SEN PHARMA.");
+      cart = [];
+      updateCart();
+      closePayment();
+      renderMedicaments();
+    }
+
+    // ==================== CARTE & OSRM ROUTING ====================
+    function initMap() {
+      if (map) { map.invalidateSize(); return; }
+
+      map = L.map('map').setView([14.15, -16.08], 13);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: 'OpenStreetMap'
+      }).addTo(map);
+
+      pharmacies.forEach(p => {
+        const color = p.garde ? '#ff1744' : '#00c853';
+        const marker = L.circleMarker([p.lat, p.lng], {
+          radius: p.garde ? 10 : 7,
+          fillColor: color,
+          color: '#fff',
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.9
+        }).addTo(map);
+
+        marker.bindPopup(`
+          <div style="font-family:Poppins,sans-serif; min-width:200px;">
+            <h3 style="margin:0 0 5px; color:${color}; font-size:1rem;">${p.nom}</h3>
+            <p style="margin:2px 0; font-size:0.85rem;"><b>Quartier:</b> ${p.quartier}</p>
+            ${p.responsable ? `<p style="margin:2px 0; font-size:0.85rem;"><b>Responsable:</b> ${p.responsable}</p>` : ''}
+            ${p.tel ? `<p style="margin:2px 0; font-size:0.85rem;"><b>Tél:</b> ${p.tel}</p>` : ''}
+            <p style="margin:2px 0; font-size:0.85rem;"><b>Horaire:</b> ${p.garde ? '24h/24' : '8h - 21h'}</p>
+            <button onclick="window.parent.openMedsFromPopup(${p.id})" style="margin-top:8px; padding:5px 10px; background:#00c853; border:none; border-radius:5px; color:#1a1a2e; font-weight:600; cursor:pointer; font-family:inherit;">
+              Voir les médicaments
+            </button>
+          </div>
+        `);
+      });
+    }
+
+    function openMedsFromPopup(id) {
+      openMeds(id);
+    }
+
+    function toggleMapType() {
+      if (!map) return;
+      isSatellite = !isSatellite;
+      document.getElementById('mapTypeLabel').textContent = isSatellite ? 'Vue OSM' : 'Vue Satellite';
+
+      map.eachLayer(layer => {
+        if (layer instanceof L.TileLayer) map.removeLayer(layer);
+      });
+
+      if (isSatellite) {
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Esri'
+        }).addTo(map);
+      } else {
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: 'OpenStreetMap'
+        }).addTo(map);
+      }
+    }
+
+    function locateUser() {
+      if (!navigator.geolocation) { alert('Géolocalisation non supportée'); return; }
+      navigator.geolocation.getCurrentPosition(pos => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+
+        if (userMarker) map.removeLayer(userMarker);
+        userMarker = L.marker([lat, lng]).addTo(map)
+          .bindPopup('<b>Votre position</b>').openPopup();
+        map.setView([lat, lng], 15);
+
+        findNearestFromPos(lat, lng);
+      }, () => alert("Impossible d'obtenir votre position. Vérifiez les permissions."));
+    }
+
+    function findNearest() {
+      locateUser();
+    }
+
+    // VRAI ROUTAGE OSRM
+    async function findNearestFromPos(lat, lng) {
+      let nearest = null;
+      let minDist = Infinity;
+
+      pharmacies.forEach(p => {
+        const d = Math.sqrt(Math.pow(p.lat - lat, 2) + Math.pow(p.lng - lng, 2));
+        if (d < minDist) { minDist = d; nearest = p; }
+      });
+
+      if (!nearest) return;
+
+      document.getElementById('mapInfo').style.display = 'block';
+      document.getElementById('nearestName').textContent = nearest.nom;
+      document.getElementById('nearestAddr').textContent = 'Quartier : ' + nearest.quartier;
+
+      // Appel API OSRM pour vrai routage
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${lng},${lat};${nearest.lng},${nearest.lat}?overview=full&geometries=geojson`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (data.routes && data.routes[0]) {
+          const route = data.routes[0];
+          const distKm = (route.distance / 1000).toFixed(2);
+          const durationMin = Math.round(route.duration / 60);
+
+          document.getElementById('nearestDist').textContent = 'Distance : ' + distKm + ' km';
+          document.getElementById('nearestTime').textContent = 'Durée estimée : ' + durationMin + ' min à pied';
+
+          if (routeLayer) map.removeLayer(routeLayer);
+          routeLayer = L.geoJSON(route.geometry, {
+            style: { color: '#00c853', weight: 5, opacity: 0.8 }
+          }).addTo(map);
+
+          map.fitBounds(routeLayer.getBounds(), {padding: [50, 50]});
+        } else {
+          throw new Error('Pas de route');
+        }
+      } catch (e) {
+        // Fallback ligne droite
+        document.getElementById('nearestDist').textContent = 'Distance : ~' + Math.round(minDist * 111320) + ' mètres (ligne droite)';
+        document.getElementById('nearestTime').textContent = 'Durée estimée : non disponible';
+        if (routeLayer) map.removeLayer(routeLayer);
+        routeLayer = L.polyline([[lat, lng], [nearest.lat, nearest.lng]], {
+          color: '#00c853', weight: 4, opacity: 0.8, dashArray: '10, 10'
+        }).addTo(map);
+        map.fitBounds([[lat, lng], [nearest.lat, nearest.lng]], {padding: [50, 50]});
+      }
+
+      currentPharmacy = nearest;
+    }
+
+    function focusPharmacy(id) {
+      const p = pharmacies.find(ph => ph.id === id);
+      if (p && map) {
+        map.setView([p.lat, p.lng], 16);
+      }
+    }
+
+    function goToMedsFromMap() {
+      if (currentPharmacy) openMeds(currentPharmacy.id);
+    }
+
+    // ==================== CHATBOT IA AVANCÉ ====================
+    async function sendChat() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const messages = document.getElementById('chatMessages');
+      messages.innerHTML += '<div class="chat-message user">' + escapeHtml(text) + '</div>';
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+
+      // Indicateur de frappe
+      const typingId = 'typing-' + Date.now();
+      messages.innerHTML += `<div class="chat-message bot" id="${typingId}"><div class="typing-indicator"><span></span><span></span><span></span></div></div>`;
+      messages.scrollTop = messages.scrollHeight;
+
+      try {
+        // Tentative appel backend IA
+        const reply = await fetchBackendChat(text);
+        document.getElementById(typingId).remove();
+        appendBotMessage(reply);
+      } catch (err) {
+        // Fallback intelligent local
+        document.getElementById(typingId).remove();
+        const fallback = getLocalBotReply(text);
+        appendBotMessage(fallback);
+      }
+    }
+
+    function appendBotMessage(text) {
+      const messages = document.getElementById('chatMessages');
+      messages.innerHTML += `
+        <div class="chat-message bot">
+          ${escapeHtml(text)}
+          <button class="read-btn" onclick="speakText('${escapeHtml(text).replace(/'/g,"\\'")}')"><i class="fas fa-play"></i> Écouter</button>
+        </div>
+      `;
+      messages.scrollTop = messages.scrollHeight;
+      speakText(text);
+    }
+
+    async function fetchBackendChat(text) {
+      const res = await fetch(API_CHAT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, context: 'senpharma_kaolack' })
+      });
+      if (!res.ok) throw new Error('Backend indisponible');
+      const data = await res.json();
+      return data.reply || data.message || data.response;
+    }
+
+    function getLocalBotReply(text) {
+      const lower = text.toLowerCase();
+      const patterns = {
+        "bonjour|salut|hello|hey": "Bonjour ! Je suis l'assistant IA de SEN PHARMA. Je peux vous aider sur les médicaments, les pharmacies de Kaolack, les horaires de garde, et vos symptômes. Comment puis-je vous assister aujourd'hui ?",
+        "pharmacie|pharmacies|ouvert|horaire|heure": "Nous avons 41 pharmacies répertoriées à Kaolack. 5 d'entre elles sont ouvertes 24h/24 : Kaolackoise (Bongre 1), Baraka (Kasnack), Sine (Kasnack), Medina Baye (Medina Baye) et Principale (Leona). Les autres pharmacies sont ouvertes de 8h à 21h. Souhaitez-vous localiser une pharmacie ?",
+        "médicament|medicament|pilule|comprimé|sirop": "Vous pouvez consulter notre catalogue complet de médicaments dans la page Pharmacies. Nous proposons des analgésiques, antibiotiques, antipaludéens, antidiabétiques, cardiovasculaires, et bien plus encore. Vous pouvez sélectionner vos médicaments ou importer votre ordonnance pour commander.",
+        "ordonnance|prescription|scanner|photo|image": "Vous pouvez scanner ou importer votre ordonnance dans la page Médicaments. Cliquez sur la zone d'upload, sélectionnez votre fichier (JPG, PNG ou PDF), et nous traiterons votre demande. Si vous n'avez pas d'ordonnance, vous pouvez aussi sélectionner manuellement vos médicaments.",
+        "paiement|payer|wave|orange money|visa|carte|argent": "Nous acceptons trois modes de paiement : WAVE, Orange Money et carte Visa. Après avoir sélectionné vos médicaments, cliquez sur 'Procéder au paiement' et choisissez votre méthode préférée. Le paiement est sécurisé et instantané.",
+        "localisation|trouver|proche|distance|carte|itinéraire|route": "Allez dans la page 'Me localiser' pour voir votre position sur la carte et trouver la pharmacie la plus proche. La carte affiche l'itinéraire routier réel depuis votre position jusqu'à la pharmacie sélectionnée grâce à OSRM. Vous pouvez aussi basculer entre la vue OSM et satellite.",
+        "garde|urgence|nuit|24h|24/24": "Les pharmacies de garde 24h/24 à Kaolack sont : Kaolackoise (Bongre 1), Baraka (Kasnack), Sine (Kasnack), Medina Baye (Medina Baye) et Principale (Leona). Elles sont signalées par un badge rouge pulsant dans la liste des pharmacies.",
+        "paracétamol|doliprane|dafalgan": "Le paracétamol est un analgésique et antipyrétique très utilisé. Chez SEN PHARMA, nous proposons le Paracétamol 500mg à 350 FCFA et le 1g à 500 FCFA. Il est disponible sans ordonnance. Ne dépassez pas 4g par jour pour un adulte.",
+        "paludisme|malaria|moustique|fièvre": "Pour le paludisme, nous disposons de plusieurs antipaludéens : Artéméther-Luméfantrine (Coartem) à 1500 FCFA, Artésunate à 2000 FCFA, et Quinine à 1800 FCFA. En cas de suspicion de paludisme, consultez immédiatement un médecin. Le traitement doit être pris complètement même après disparition des symptômes.",
+        "diabète|sucre|glycémie|insuline": "Pour le diabète, nous avons la Metformine (500mg à 600 FCFA, 850mg à 800 FCFA), le Glibenclamide à 450 FCFA, et différents types d'insuline (NPH à 5500 FCFA, rapide à 6000 FCFA). Le suivi médical régulier est essentiel.",
+        "tension|hypertension|pression|artérielle": "Pour l'hypertension, nous proposons l'Amlodipine (5mg à 500 FCFA), le Captopril (25mg à 600 FCFA), le Losartan (50mg à 1100 FCFA) et l'Aténolol (50mg à 400 FCFA). Prenez toujours votre traitement à heure fixe et surveillez votre tension régulièrement.",
+        "grippe|rhume|toux|fièvre|catarrhe": "Pour les symptômes de grippe ou rhume : Paracétamol pour la fièvre (350 FCFA), Vitamine C (350 FCFA), et sirop pour la toux selon le type (sec ou gras). En cas de fièvre persistante plus de 3 jours, consultez un médecin.",
+        "ventre|douleur ventre|brûlure|estomac|gastrique|ulcère": "Pour les troubles digestifs : Oméprazole 20mg à 600 FCFA (inhibiteur de pompe à protons), Ranitidine 150mg à 500 FCFA, et Smecta 3g à 600 FCFA. Évitez les repas épicés et l'alcool pendant le traitement.",
+        "yeux|œil|vue|vision|collyre": "Pour les problèmes oculaires : Gentamicine collyre à 900 FCFA (antibiotique), Artelac (larmes artificielles) à 2500 FCFA. En cas de douleur oculaire sévère ou perte de vision, consultez un ophtalmologue en urgence.",
+        "enfant|bébé|nourrisson|pédiatrie": "Pour les enfants : Paracétamol suspension à 400 FCFA, Ibuprofène suspension à 500 FCFA, Vitamine D3 gouttes à 1200 FCFA. Respectez toujours la posologie selon le poids de l'enfant. En cas de fièvre chez un nourrisson de moins de 3 mois, consultez immédiatement.",
+        "allergie|démangeaison|urticaire|bouton|peau": "Pour les allergies : Cétirizine 10mg à 450 FCFA, Loratadine 10mg à 400 FCFA. Pour les démangeaisons cutanées : Hydrocortisone 1% crème à 700 FCFA. Identifiez et évitez l'allergène si possible.",
+        "contact|email|téléphone|appeler|joindre": "Vous pouvez nous contacter au +221 76 366 20 55 ou par email à senpharma_geoussein@gmail.com. Notre équipe est basée à Kaolack, Sénégal.",
+        "merci|thank|ok|d'accord|super|génial": "Je vous en prie ! N'hésitez pas si vous avez d'autres questions. Prenez soin de vous et bonne journée !",
+        "au revoir|bye|salut|à plus|ciao": "Au revoir ! Merci d'utiliser SEN PHARMA. À bientôt et bonne santé !"
+      };
+
+      for (const [pattern, response] of Object.entries(patterns)) {
+        const regex = new RegExp(pattern, 'i');
+        if (regex.test(lower)) return response;
+      }
+      return "Je n'ai pas compris votre question. Je peux vous aider sur : la localisation des pharmacies, les médicaments disponibles, les horaires d'ouverture, les modes de paiement, ou les conseils d'utilisation des médicaments. Que souhaitez-vous savoir ?";
+    }
+
+    let lastSpoken = '';
+    function speakText(text) {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'fr-FR';
+      utter.rate = 0.9;
+      utter.pitch = 1;
+      window.speechSynthesis.speak(utter);
+      lastSpoken = text;
+    }
+
+    function speakLast() {
+      if (lastSpoken) speakText(lastSpoken);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = pharmacies.map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td>${p.nom}</td>
+          <td>${p.quartier}</td>
+          <td>${p.responsable || '-'}</td>
+          <td>${p.tel || '-'}</td>
+          <td>${p.personnel || '-'}</td>
+          <td>${p.garde ? 'Oui' : 'Non'}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ==================== INIT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      updateAuthUI();
+      renderPharmacies();
+    });
+  </script>
+</body>
+</html>

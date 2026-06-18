@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0c49447a59d6ac1f2426d4929b7af4b8 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+</head>
+<body>
+    
+    
+<div style="position:fixed;top:12px;left:50%;transform:translateX(-50%);
+            z-index:9999;background:rgba(15,32,39,0.95);border-radius:14px;
+            padding:12px 28px;box-shadow:0 4px 20px rgba(0,0,0,.4);
+            font-family:Poppins,Arial,sans-serif;text-align:center;
+            border-bottom:4px solid #00c853;">
+  <div style="font-size:17px;font-weight:700;color:#00c853;">
+    <i class="fas fa-capsules"></i> SEN PHARMA — Localisation des pharmacies
+  </div>
+  <div style="font-size:11px;color:#94a3b8;margin-top:4px;">
+    Commune de Kaolack · 41 pharmacies · Cliquez sur une epingle
+  </div>
+</div>
+    <div style="position:fixed;bottom:25px;right:12px;z-index:9999;background:rgba(15,32,39,0.95);border-radius:14px;padding:16px 20px;box-shadow:0 4px 20px rgba(0,0,0,.4);font-family:Poppins,Arial,sans-serif;min-width:200px;border-left:4px solid #00c853;color:#f1f5f9;"><div style="font-size:13px;font-weight:700;color:#00c853;margin-bottom:10px;">Legende</div><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><div style="width:22px;height:22px;background:linear-gradient(145deg,#00c853,#0d8a4f);border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid white;box-shadow:0 2px 6px rgba(0,200,83,.4);"></div><span style="font-size:12px;">Pharmacie</span></div><hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:10px 0;"><div style="font-size:11px;color:#94a3b8;">Total : <b style="color:#00c853;">41</b> pharmacies</div></div>
+    
+            <div class="folium-map" id="map_0c49447a59d6ac1f2426d4929b7af4b8" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0c49447a59d6ac1f2426d4929b7af4b8 = L.map(
+                "map_0c49447a59d6ac1f2426d4929b7af4b8",
+                {
+                    center: [14.149290634146338, -16.079071829268294],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_28b10f54715d2aa75a57abe7a20490a6 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_28b10f54715d2aa75a57abe7a20490a6.addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var tile_layer_f2683e18da6279dcdb2ba6dbdceb278f = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f2683e18da6279dcdb2ba6dbdceb278f.addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var tile_layer_22a9c22d5b5409ff21dca3e97bd195b9 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_22a9c22d5b5409ff21dca3e97bd195b9.addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var marker_76a6ea6ed2366acfdda963d508ab4daa = L.marker(
+                [14.139045, -16.062808],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_f3448ebd22058891eccede617b64edee = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_57902b779f863d5a61ebec385a3a9369 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_af3cce213a975534dd90f5f862bfc29e = $(`<div id="html_af3cce213a975534dd90f5f862bfc29e" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Tokio Ndiolefen       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.139045<br>         Long : -16.062808<br><b>Responsable:</b> Dr Aliou Dia<br><b>Telephone:</b> 78 501 38 60<br><b>Personnel:</b> 6 employes<br><b>Quartier:</b> ABATTOIR NDIOLEFEN       </div>     </div></div>`)[0];
+                popup_57902b779f863d5a61ebec385a3a9369.setContent(html_af3cce213a975534dd90f5f862bfc29e);
+            
+        
+
+        marker_76a6ea6ed2366acfdda963d508ab4daa.bindPopup(popup_57902b779f863d5a61ebec385a3a9369)
+        ;
+
+        
+    
+    
+            marker_76a6ea6ed2366acfdda963d508ab4daa.bindTooltip(
+                `<div>
+                     🏥 Tokio Ndiolefen
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_76a6ea6ed2366acfdda963d508ab4daa.setIcon(div_icon_f3448ebd22058891eccede617b64edee);
+            
+    
+            var marker_938e6c21118a72f11e6bc86764ecbc5e = L.marker(
+                [14.146983, -16.086915],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_b92a5145e76fb46f8ed4862eeaeeb8a9 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_bded712f38b7eccb427c53cceab10635 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_47a0728b7306bdad0cb3d0bb590dcc07 = $(`<div id="html_47a0728b7306bdad0cb3d0bb590dcc07" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Kaolackoise       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.146983<br>         Long : -16.086915<br><b>Responsable:</b> Dr Mbaye Gueye<br><b>Telephone:</b> 77 553 54 14<br><b>Personnel:</b> 8 employes<br><b>Quartier:</b> BONGRE 1       </div>     </div></div>`)[0];
+                popup_bded712f38b7eccb427c53cceab10635.setContent(html_47a0728b7306bdad0cb3d0bb590dcc07);
+            
+        
+
+        marker_938e6c21118a72f11e6bc86764ecbc5e.bindPopup(popup_bded712f38b7eccb427c53cceab10635)
+        ;
+
+        
+    
+    
+            marker_938e6c21118a72f11e6bc86764ecbc5e.bindTooltip(
+                `<div>
+                     🏥 Kaolackoise
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_938e6c21118a72f11e6bc86764ecbc5e.setIcon(div_icon_b92a5145e76fb46f8ed4862eeaeeb8a9);
+            
+    
+            var marker_de0efc365fb665735736ffbd60b10ca5 = L.marker(
+                [14.146964, -16.091148],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_6d99cc62ab36a6f839f1dbbce75f0da0 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_f5585c36337f143ed025c66a0ab47fbb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e9f99f4c12d696fc15d019adcddf7e7d = $(`<div id="html_e9f99f4c12d696fc15d019adcddf7e7d" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Coumba Ndoffene Diouf       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.146964<br>         Long : -16.091148<br><b>Responsable:</b> Dr Khar Diouf<br><b>Telephone:</b> 77 450 01 55<br><b>Personnel:</b> 7 employes<br><b>Quartier:</b> BONGRE 2       </div>     </div></div>`)[0];
+                popup_f5585c36337f143ed025c66a0ab47fbb.setContent(html_e9f99f4c12d696fc15d019adcddf7e7d);
+            
+        
+
+        marker_de0efc365fb665735736ffbd60b10ca5.bindPopup(popup_f5585c36337f143ed025c66a0ab47fbb)
+        ;
+
+        
+    
+    
+            marker_de0efc365fb665735736ffbd60b10ca5.bindTooltip(
+                `<div>
+                     🏥 Coumba Ndoffene Diouf
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_de0efc365fb665735736ffbd60b10ca5.setIcon(div_icon_6d99cc62ab36a6f839f1dbbce75f0da0);
+            
+    
+            var marker_1382957ae87ac6281de151912eeed63b = L.marker(
+                [14.16325, -16.084212],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_bc9aa2529b54a757c705c9f9bfbc04cd = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_11d49ceb0d61ac55cad8f846a5d02d87 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_eb7103ce0284764ec7b2db314ff5c295 = $(`<div id="html_eb7103ce0284764ec7b2db314ff5c295" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Bodian       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.163250<br>         Long : -16.084212<br><b>Quartier:</b> BOUSTANE       </div>     </div></div>`)[0];
+                popup_11d49ceb0d61ac55cad8f846a5d02d87.setContent(html_eb7103ce0284764ec7b2db314ff5c295);
+            
+        
+
+        marker_1382957ae87ac6281de151912eeed63b.bindPopup(popup_11d49ceb0d61ac55cad8f846a5d02d87)
+        ;
+
+        
+    
+    
+            marker_1382957ae87ac6281de151912eeed63b.bindTooltip(
+                `<div>
+                     🏥 Bodian
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1382957ae87ac6281de151912eeed63b.setIcon(div_icon_bc9aa2529b54a757c705c9f9bfbc04cd);
+            
+    
+            var marker_e8060b8ae8485a109f70d542a475d0c3 = L.marker(
+                [14.155981, -16.108081],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_6ac8770e9b113908d25a0dd0a1d627cd = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_c4e0545be98294f18ef182f661605330 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_12484d407bb8a34b73b10b1ace3950bd = $(`<div id="html_12484d407bb8a34b73b10b1ace3950bd" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Yaye Mbosse Diallo       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.155981<br>         Long : -16.108081<br><b>Quartier:</b> CAMP DES GARDES       </div>     </div></div>`)[0];
+                popup_c4e0545be98294f18ef182f661605330.setContent(html_12484d407bb8a34b73b10b1ace3950bd);
+            
+        
+
+        marker_e8060b8ae8485a109f70d542a475d0c3.bindPopup(popup_c4e0545be98294f18ef182f661605330)
+        ;
+
+        
+    
+    
+            marker_e8060b8ae8485a109f70d542a475d0c3.bindTooltip(
+                `<div>
+                     🏥 Yaye Mbosse Diallo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e8060b8ae8485a109f70d542a475d0c3.setIcon(div_icon_6ac8770e9b113908d25a0dd0a1d627cd);
+            
+    
+            var marker_287f3225a6a056d9371f425b9c3e498d = L.marker(
+                [14.145076, -16.068701],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_5069cc7a44f8fdf330eb6bb3bf61f844 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_a694880934136d19af1be6794eb28c6c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_12ed2323a93a3fdc42adfc6b5eb0f587 = $(`<div id="html_12ed2323a93a3fdc42adfc6b5eb0f587" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Maguette Beye       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.145076<br>         Long : -16.068701<br><b>Responsable:</b> Dr Mamadou Ndiaye<br><b>Telephone:</b> 77 650 52 45<br><b>Personnel:</b> 7 employes<br><b>Quartier:</b> DIALEGNE       </div>     </div></div>`)[0];
+                popup_a694880934136d19af1be6794eb28c6c.setContent(html_12ed2323a93a3fdc42adfc6b5eb0f587);
+            
+        
+
+        marker_287f3225a6a056d9371f425b9c3e498d.bindPopup(popup_a694880934136d19af1be6794eb28c6c)
+        ;
+
+        
+    
+    
+            marker_287f3225a6a056d9371f425b9c3e498d.bindTooltip(
+                `<div>
+                     🏥 Maguette Beye
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_287f3225a6a056d9371f425b9c3e498d.setIcon(div_icon_5069cc7a44f8fdf330eb6bb3bf61f844);
+            
+    
+            var marker_e2c454b423d5eac08efed175a187c878 = L.marker(
+                [14.151865, -16.068751],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_307442f85f699c38c6c8b1a2c3357e97 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_686654fd8305764a868807d893dbcf6c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_323d8c632c62a1809fe7e63abfe077bc = $(`<div id="html_323d8c632c62a1809fe7e63abfe077bc" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Pape Dame Ndiaye       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.151865<br>         Long : -16.068751<br><b>Responsable:</b> Dr Fatou Ndiaye<br><b>Telephone:</b> 33 941 71 71<br><b>Personnel:</b> 5 employes<br><b>Quartier:</b> DIALEGNE       </div>     </div></div>`)[0];
+                popup_686654fd8305764a868807d893dbcf6c.setContent(html_323d8c632c62a1809fe7e63abfe077bc);
+            
+        
+
+        marker_e2c454b423d5eac08efed175a187c878.bindPopup(popup_686654fd8305764a868807d893dbcf6c)
+        ;
+
+        
+    
+    
+            marker_e2c454b423d5eac08efed175a187c878.bindTooltip(
+                `<div>
+                     🏥 Pape Dame Ndiaye
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e2c454b423d5eac08efed175a187c878.setIcon(div_icon_307442f85f699c38c6c8b1a2c3357e97);
+            
+    
+            var marker_c62c7f0edd98de2462547821656a4d0a = L.marker(
+                [14.172641, -16.139349],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_65034c4b30e1b5bf4757f0247a606977 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_7980303428cff88e1641e73fdc3ff807 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_69e50c266d98c4751d18d4ebcbbce2bd = $(`<div id="html_69e50c266d98c4751d18d4ebcbbce2bd" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Afourou       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.172641<br>         Long : -16.139349<br><b>Quartier:</b> KABATOKI       </div>     </div></div>`)[0];
+                popup_7980303428cff88e1641e73fdc3ff807.setContent(html_69e50c266d98c4751d18d4ebcbbce2bd);
+            
+        
+
+        marker_c62c7f0edd98de2462547821656a4d0a.bindPopup(popup_7980303428cff88e1641e73fdc3ff807)
+        ;
+
+        
+    
+    
+            marker_c62c7f0edd98de2462547821656a4d0a.bindTooltip(
+                `<div>
+                     🏥 Afourou
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c62c7f0edd98de2462547821656a4d0a.setIcon(div_icon_65034c4b30e1b5bf4757f0247a606977);
+            
+    
+            var marker_3e3b8cb3a53d656a74aa4edd8bb4c944 = L.marker(
+                [14.141876, -16.080813],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_df7772890b0c27468c41e6231947d223 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_bc271a4335b6c3bff05597ed863c308e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7780285145404c770b364d694825635b = $(`<div id="html_7780285145404c770b364d694825635b" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Baraka       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.141876<br>         Long : -16.080813<br><b>Responsable:</b> Dr Maleye Diagne<br><b>Telephone:</b> 77 567 25 97<br><b>Personnel:</b> 7 employes<br><b>Quartier:</b> KASNACK       </div>     </div></div>`)[0];
+                popup_bc271a4335b6c3bff05597ed863c308e.setContent(html_7780285145404c770b364d694825635b);
+            
+        
+
+        marker_3e3b8cb3a53d656a74aa4edd8bb4c944.bindPopup(popup_bc271a4335b6c3bff05597ed863c308e)
+        ;
+
+        
+    
+    
+            marker_3e3b8cb3a53d656a74aa4edd8bb4c944.bindTooltip(
+                `<div>
+                     🏥 Baraka
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3e3b8cb3a53d656a74aa4edd8bb4c944.setIcon(div_icon_df7772890b0c27468c41e6231947d223);
+            
+    
+            var marker_d7fdd25669f23ac0c54451e6de58e5d1 = L.marker(
+                [14.147685, -16.081776],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_bea80737cbbc3ef2d013d9171ae473fa = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_5ca898528ce83b5bc6cb17462aa18ee6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bef494ba75b8a6b593d56e70efe1fcc2 = $(`<div id="html_bef494ba75b8a6b593d56e70efe1fcc2" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Marche Bu Ndao       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.147685<br>         Long : -16.081776<br><b>Responsable:</b> Dr Samb<br><b>Telephone:</b> 77 701 60 15<br><b>Personnel:</b> 9 employes<br><b>Quartier:</b> KASNACK       </div>     </div></div>`)[0];
+                popup_5ca898528ce83b5bc6cb17462aa18ee6.setContent(html_bef494ba75b8a6b593d56e70efe1fcc2);
+            
+        
+
+        marker_d7fdd25669f23ac0c54451e6de58e5d1.bindPopup(popup_5ca898528ce83b5bc6cb17462aa18ee6)
+        ;
+
+        
+    
+    
+            marker_d7fdd25669f23ac0c54451e6de58e5d1.bindTooltip(
+                `<div>
+                     🏥 Marche Bu Ndao
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d7fdd25669f23ac0c54451e6de58e5d1.setIcon(div_icon_bea80737cbbc3ef2d013d9171ae473fa);
+            
+    
+            var marker_13b13b029513d47682982bce13fb7f9c = L.marker(
+                [14.145268, -16.076317],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_074201d4389739e5281644156de96ad7 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_a6dc065bb788c83b106766417f2897c6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_493fe142c57ec8dcbd07276472d944a8 = $(`<div id="html_493fe142c57ec8dcbd07276472d944a8" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Mbosse       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.145268<br>         Long : -16.076317<br><b>Responsable:</b> Dr Oumar Tall<br><b>Telephone:</b> 77 564 78 70<br><b>Personnel:</b> 3 employes<br><b>Quartier:</b> KASNACK       </div>     </div></div>`)[0];
+                popup_a6dc065bb788c83b106766417f2897c6.setContent(html_493fe142c57ec8dcbd07276472d944a8);
+            
+        
+
+        marker_13b13b029513d47682982bce13fb7f9c.bindPopup(popup_a6dc065bb788c83b106766417f2897c6)
+        ;
+
+        
+    
+    
+            marker_13b13b029513d47682982bce13fb7f9c.bindTooltip(
+                `<div>
+                     🏥 Mbosse
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_13b13b029513d47682982bce13fb7f9c.setIcon(div_icon_074201d4389739e5281644156de96ad7);
+            
+    
+            var marker_9e55ad40e5774b1a5ae2a4fd4935e76a = L.marker(
+                [14.142578, -16.083494],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_9f801b42ab9ca3f6c7c3f00a62785f5f = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_53a65ad7fddd27b2de464345bcadc132 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b5816255a90e692b4a57d284600c3292 = $(`<div id="html_b5816255a90e692b4a57d284600c3292" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Naby       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.142578<br>         Long : -16.083494<br><b>Responsable:</b> Dr Ismaila Mayaro<br><b>Telephone:</b> 33 936 30 26<br><b>Personnel:</b> 3 employes<br><b>Quartier:</b> KASNACK       </div>     </div></div>`)[0];
+                popup_53a65ad7fddd27b2de464345bcadc132.setContent(html_b5816255a90e692b4a57d284600c3292);
+            
+        
+
+        marker_9e55ad40e5774b1a5ae2a4fd4935e76a.bindPopup(popup_53a65ad7fddd27b2de464345bcadc132)
+        ;
+
+        
+    
+    
+            marker_9e55ad40e5774b1a5ae2a4fd4935e76a.bindTooltip(
+                `<div>
+                     🏥 Naby
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9e55ad40e5774b1a5ae2a4fd4935e76a.setIcon(div_icon_9f801b42ab9ca3f6c7c3f00a62785f5f);
+            
+    
+            var marker_cbed153d0c48f88f328e2f34c89965c4 = L.marker(
+                [14.138556, -16.079213],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_8968e640621fdd45a746fe119e507165 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_458aec2959b155ba4a4f1060e43b1c76 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_088a5426ec76dbd95812a07a69f49bec = $(`<div id="html_088a5426ec76dbd95812a07a69f49bec" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Sine       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.138556<br>         Long : -16.079213<br><b>Responsable:</b> Dr Souleymane Ba<br><b>Telephone:</b> 77 243 11 11<br><b>Personnel:</b> 13 employes<br><b>Quartier:</b> KASNACK       </div>     </div></div>`)[0];
+                popup_458aec2959b155ba4a4f1060e43b1c76.setContent(html_088a5426ec76dbd95812a07a69f49bec);
+            
+        
+
+        marker_cbed153d0c48f88f328e2f34c89965c4.bindPopup(popup_458aec2959b155ba4a4f1060e43b1c76)
+        ;
+
+        
+    
+    
+            marker_cbed153d0c48f88f328e2f34c89965c4.bindTooltip(
+                `<div>
+                     🏥 Sine
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cbed153d0c48f88f328e2f34c89965c4.setIcon(div_icon_8968e640621fdd45a746fe119e507165);
+            
+    
+            var marker_4b344d565d7c42bfb7ab86b52262643d = L.marker(
+                [14.137983, -16.073985],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_94bcc91c48047b61b3cf2562d12c89ab = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_0a11d334ff30f6a346407528d0a6b2de = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_608d1619f60e3e5c4ccddfbc80c6bb22 = $(`<div id="html_608d1619f60e3e5c4ccddfbc80c6bb22" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Boubakh       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.137983<br>         Long : -16.073985<br><b>Responsable:</b> Dr Assane Toure<br><b>Telephone:</b> 33 941 28 29<br><b>Personnel:</b> 8 employes<br><b>Quartier:</b> LEONA       </div>     </div></div>`)[0];
+                popup_0a11d334ff30f6a346407528d0a6b2de.setContent(html_608d1619f60e3e5c4ccddfbc80c6bb22);
+            
+        
+
+        marker_4b344d565d7c42bfb7ab86b52262643d.bindPopup(popup_0a11d334ff30f6a346407528d0a6b2de)
+        ;
+
+        
+    
+    
+            marker_4b344d565d7c42bfb7ab86b52262643d.bindTooltip(
+                `<div>
+                     🏥 Boubakh
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4b344d565d7c42bfb7ab86b52262643d.setIcon(div_icon_94bcc91c48047b61b3cf2562d12c89ab);
+            
+    
+            var marker_f2968ba10d5165163c9c0690c20214ad = L.marker(
+                [14.135051, -16.076603],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_b6b6ffa891da68bb356cfa5de5d6755e = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_8c00b0a03da529879047a8f1a19a107b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ea46f8a3ea28e6ff3e3f38f230ebf2a8 = $(`<div id="html_ea46f8a3ea28e6ff3e3f38f230ebf2a8" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         El-Hadj Abdoulaye Niass       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.135051<br>         Long : -16.076603<br><b>Responsable:</b> Dr Mouhamadou El Hady Niass<br><b>Quartier:</b> LEONA       </div>     </div></div>`)[0];
+                popup_8c00b0a03da529879047a8f1a19a107b.setContent(html_ea46f8a3ea28e6ff3e3f38f230ebf2a8);
+            
+        
+
+        marker_f2968ba10d5165163c9c0690c20214ad.bindPopup(popup_8c00b0a03da529879047a8f1a19a107b)
+        ;
+
+        
+    
+    
+            marker_f2968ba10d5165163c9c0690c20214ad.bindTooltip(
+                `<div>
+                     🏥 El-Hadj Abdoulaye Niass
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f2968ba10d5165163c9c0690c20214ad.setIcon(div_icon_b6b6ffa891da68bb356cfa5de5d6755e);
+            
+    
+            var marker_3d648c455d2d1b6eb4f82411c352b175 = L.marker(
+                [14.137342, -16.077781],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_84e56fc5992e2afe60d2b7098bc8d209 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_fe740fdd5644796401af5688af1be109 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_af48816e19e844b552643d1af60caf5d = $(`<div id="html_af48816e19e844b552643d1af60caf5d" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         El-Hadj Ahmed Gora Diop       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.137342<br>         Long : -16.077781<br><b>Responsable:</b> Dr Mouhamed Moctar Sow<br><b>Quartier:</b> LEONA       </div>     </div></div>`)[0];
+                popup_fe740fdd5644796401af5688af1be109.setContent(html_af48816e19e844b552643d1af60caf5d);
+            
+        
+
+        marker_3d648c455d2d1b6eb4f82411c352b175.bindPopup(popup_fe740fdd5644796401af5688af1be109)
+        ;
+
+        
+    
+    
+            marker_3d648c455d2d1b6eb4f82411c352b175.bindTooltip(
+                `<div>
+                     🏥 El-Hadj Ahmed Gora Diop
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3d648c455d2d1b6eb4f82411c352b175.setIcon(div_icon_84e56fc5992e2afe60d2b7098bc8d209);
+            
+    
+            var marker_cf1406ef5ea5c261cdfeb7b68145f59c = L.marker(
+                [14.136416, -16.076544],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_aa684244cc5477958abb2e19e20fb8b2 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_e7a2c6b2d9ae2cb7562f2715cbc96f71 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1402bf06dd669ce45f6b16e17abc7b39 = $(`<div id="html_1402bf06dd669ce45f6b16e17abc7b39" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Elh Daouda Dia       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.136416<br>         Long : -16.076544<br><b>Responsable:</b> Dr Elh Abdoulaye Dieye<br><b>Telephone:</b> 77 450 01 35<br><b>Personnel:</b> 5 employes<br><b>Quartier:</b> LEONA       </div>     </div></div>`)[0];
+                popup_e7a2c6b2d9ae2cb7562f2715cbc96f71.setContent(html_1402bf06dd669ce45f6b16e17abc7b39);
+            
+        
+
+        marker_cf1406ef5ea5c261cdfeb7b68145f59c.bindPopup(popup_e7a2c6b2d9ae2cb7562f2715cbc96f71)
+        ;
+
+        
+    
+    
+            marker_cf1406ef5ea5c261cdfeb7b68145f59c.bindTooltip(
+                `<div>
+                     🏥 Elh Daouda Dia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cf1406ef5ea5c261cdfeb7b68145f59c.setIcon(div_icon_aa684244cc5477958abb2e19e20fb8b2);
+            
+    
+            var marker_1ad306adbf32c37d8fe5478336cce706 = L.marker(
+                [14.134103, -16.072374],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_c10809841d2d1961c46dbe975ce35928 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_cbb898db676fe70e67df962590b8d089 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0957c0f6ceab722a4d675197d4d61cae = $(`<div id="html_0957c0f6ceab722a4d675197d4d61cae" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Mame Diarra Bousso Mbacke       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.134103<br>         Long : -16.072374<br><b>Responsable:</b> Dr Makhoudia Gueye<br><b>Telephone:</b> 77 635 23 73<br><b>Personnel:</b> 1 employes<br><b>Quartier:</b> LEONA       </div>     </div></div>`)[0];
+                popup_cbb898db676fe70e67df962590b8d089.setContent(html_0957c0f6ceab722a4d675197d4d61cae);
+            
+        
+
+        marker_1ad306adbf32c37d8fe5478336cce706.bindPopup(popup_cbb898db676fe70e67df962590b8d089)
+        ;
+
+        
+    
+    
+            marker_1ad306adbf32c37d8fe5478336cce706.bindTooltip(
+                `<div>
+                     🏥 Mame Diarra Bousso Mbacke
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1ad306adbf32c37d8fe5478336cce706.setIcon(div_icon_c10809841d2d1961c46dbe975ce35928);
+            
+    
+            var marker_9bad1ec22777488ef9ff330fc784c08e = L.marker(
+                [14.137162, -16.077548],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_1cae8a6dc11b338c250ae0336c841db3 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_3945f2c172347f610ebbd4909e1efe40 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_caa6be308682d70dad8e946b4ee037ed = $(`<div id="html_caa6be308682d70dad8e946b4ee037ed" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Minebare       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.137162<br>         Long : -16.077548<br><b>Responsable:</b> Dr Mouhamadou Moctar Sar<br><b>Telephone:</b> 77 553 53 77<br><b>Personnel:</b> 9 employes<br><b>Quartier:</b> LEONA       </div>     </div></div>`)[0];
+                popup_3945f2c172347f610ebbd4909e1efe40.setContent(html_caa6be308682d70dad8e946b4ee037ed);
+            
+        
+
+        marker_9bad1ec22777488ef9ff330fc784c08e.bindPopup(popup_3945f2c172347f610ebbd4909e1efe40)
+        ;
+
+        
+    
+    
+            marker_9bad1ec22777488ef9ff330fc784c08e.bindTooltip(
+                `<div>
+                     🏥 Minebare
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9bad1ec22777488ef9ff330fc784c08e.setIcon(div_icon_1cae8a6dc11b338c250ae0336c841db3);
+            
+    
+            var marker_bffc04309fed964e14b04f0b16879902 = L.marker(
+                [14.138895, -16.072174],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_3180e65fdab12ed07217f4a8d055104b = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_d58a784e77a893f4ee25105fa214c41f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2274ee318fe7f0cbc6614ccef09c4933 = $(`<div id="html_2274ee318fe7f0cbc6614ccef09c4933" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Moulaye Abdel Aziz       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.138895<br>         Long : -16.072174<br><b>Responsable:</b> Dr Djim Ndao Thiam<br><b>Telephone:</b> 78 585 01 62<br><b>Personnel:</b> 4 employes<br><b>Quartier:</b> LEONA       </div>     </div></div>`)[0];
+                popup_d58a784e77a893f4ee25105fa214c41f.setContent(html_2274ee318fe7f0cbc6614ccef09c4933);
+            
+        
+
+        marker_bffc04309fed964e14b04f0b16879902.bindPopup(popup_d58a784e77a893f4ee25105fa214c41f)
+        ;
+
+        
+    
+    
+            marker_bffc04309fed964e14b04f0b16879902.bindTooltip(
+                `<div>
+                     🏥 Moulaye Abdel Aziz
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bffc04309fed964e14b04f0b16879902.setIcon(div_icon_3180e65fdab12ed07217f4a8d055104b);
+            
+    
+            var marker_bb0200a765e6bf4eb68211c0e8357adc = L.marker(
+                [14.139943, -16.074319],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_2ed225147c8f639296a44278777e7fb3 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_558fa52420d4cf85859ea6c05266d37c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a62e012baf6c31532da1a46126f1b4b2 = $(`<div id="html_a62e012baf6c31532da1a46126f1b4b2" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Principale       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.139943<br>         Long : -16.074319<br><b>Responsable:</b> Dr Khar Diouf<br><b>Telephone:</b> 77 914 63 43<br><b>Personnel:</b> 5 employes<br><b>Quartier:</b> LEONA       </div>     </div></div>`)[0];
+                popup_558fa52420d4cf85859ea6c05266d37c.setContent(html_a62e012baf6c31532da1a46126f1b4b2);
+            
+        
+
+        marker_bb0200a765e6bf4eb68211c0e8357adc.bindPopup(popup_558fa52420d4cf85859ea6c05266d37c)
+        ;
+
+        
+    
+    
+            marker_bb0200a765e6bf4eb68211c0e8357adc.bindTooltip(
+                `<div>
+                     🏥 Principale
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bb0200a765e6bf4eb68211c0e8357adc.setIcon(div_icon_2ed225147c8f639296a44278777e7fb3);
+            
+    
+            var marker_9a5ed263dc6dd2d917ce87645f6da7e9 = L.marker(
+                [14.136739, -16.073081],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_995d1f85f8d4019d34815ce278ad60ce = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_9b577c6bd8692ca9f45843828d4946c4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_261c3885f7e117a1af364610f651e1a5 = $(`<div id="html_261c3885f7e117a1af364610f651e1a5" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Rasululah       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.136739<br>         Long : -16.073081<br><b>Responsable:</b> Dr Cire Dieng<br><b>Telephone:</b> 77 306 09 60<br><b>Personnel:</b> 4 employes<br><b>Quartier:</b> LEONA       </div>     </div></div>`)[0];
+                popup_9b577c6bd8692ca9f45843828d4946c4.setContent(html_261c3885f7e117a1af364610f651e1a5);
+            
+        
+
+        marker_9a5ed263dc6dd2d917ce87645f6da7e9.bindPopup(popup_9b577c6bd8692ca9f45843828d4946c4)
+        ;
+
+        
+    
+    
+            marker_9a5ed263dc6dd2d917ce87645f6da7e9.bindTooltip(
+                `<div>
+                     🏥 Rasululah
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9a5ed263dc6dd2d917ce87645f6da7e9.setIcon(div_icon_995d1f85f8d4019d34815ce278ad60ce);
+            
+    
+            var marker_9a62003998c2de04cf38d6144b806733 = L.marker(
+                [14.135192, -16.073481],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_9a74222a783493e4db2a24378e4c13c9 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_b7bac01fee130e9fdd20f5ad5b91c760 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bae2cbdd9cf4798404f678fe302c2e9f = $(`<div id="html_bae2cbdd9cf4798404f678fe302c2e9f" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Saloum       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.135192<br>         Long : -16.073481<br><b>Responsable:</b> Dr Mamadou Seck<br><b>Telephone:</b> 77 577 05 56<br><b>Personnel:</b> 8 employes<br><b>Quartier:</b> LEONA       </div>     </div></div>`)[0];
+                popup_b7bac01fee130e9fdd20f5ad5b91c760.setContent(html_bae2cbdd9cf4798404f678fe302c2e9f);
+            
+        
+
+        marker_9a62003998c2de04cf38d6144b806733.bindPopup(popup_b7bac01fee130e9fdd20f5ad5b91c760)
+        ;
+
+        
+    
+    
+            marker_9a62003998c2de04cf38d6144b806733.bindTooltip(
+                `<div>
+                     🏥 Saloum
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9a62003998c2de04cf38d6144b806733.setIcon(div_icon_9a74222a783493e4db2a24378e4c13c9);
+            
+    
+            var marker_d4dab345da6f5338b0d31c0bd2fd4363 = L.marker(
+                [14.140458, -16.076359],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_8db9a61a7a965fe177b47313318d87b5 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_e9f7c0f0ac3cea6be4ea4f3a032379f7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_402565481615aaace9cf4a552d0e323a = $(`<div id="html_402565481615aaace9cf4a552d0e323a" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Village Artisanal       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.140458<br>         Long : -16.076359<br><b>Responsable:</b> Dr Mamadou Ka<br><b>Telephone:</b> 77 304 12 22<br><b>Personnel:</b> 10 employes<br><b>Quartier:</b> LEONA       </div>     </div></div>`)[0];
+                popup_e9f7c0f0ac3cea6be4ea4f3a032379f7.setContent(html_402565481615aaace9cf4a552d0e323a);
+            
+        
+
+        marker_d4dab345da6f5338b0d31c0bd2fd4363.bindPopup(popup_e9f7c0f0ac3cea6be4ea4f3a032379f7)
+        ;
+
+        
+    
+    
+            marker_d4dab345da6f5338b0d31c0bd2fd4363.bindTooltip(
+                `<div>
+                     🏥 Village Artisanal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d4dab345da6f5338b0d31c0bd2fd4363.setIcon(div_icon_8db9a61a7a965fe177b47313318d87b5);
+            
+    
+            var marker_6dcc459d9f776a16af3095f79ff1682f = L.marker(
+                [14.158007, -16.067974],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_3a2cac42a03a17a4460e136b6498e9cf = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_61420d4fe2d645838dac055428eacdd8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2f0ba17bfd7ca4b757cd1444ba3cb2c7 = $(`<div id="html_2f0ba17bfd7ca4b757cd1444ba3cb2c7" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Al Fayda       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.158007<br>         Long : -16.067974<br><b>Responsable:</b> Dr Assane Diouf<br><b>Telephone:</b> 77 506 71 46<br><b>Personnel:</b> 6 employes<br><b>Quartier:</b> MEDINA BAYE       </div>     </div></div>`)[0];
+                popup_61420d4fe2d645838dac055428eacdd8.setContent(html_2f0ba17bfd7ca4b757cd1444ba3cb2c7);
+            
+        
+
+        marker_6dcc459d9f776a16af3095f79ff1682f.bindPopup(popup_61420d4fe2d645838dac055428eacdd8)
+        ;
+
+        
+    
+    
+            marker_6dcc459d9f776a16af3095f79ff1682f.bindTooltip(
+                `<div>
+                     🏥 Al Fayda
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6dcc459d9f776a16af3095f79ff1682f.setIcon(div_icon_3a2cac42a03a17a4460e136b6498e9cf);
+            
+    
+            var marker_165e33c81fd14d786127c992cfe927ef = L.marker(
+                [14.161136, -16.065802],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_1baf13f139c3a79eec28ed79528b42d4 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_813c2f4ab51be46dffc8801ee4b32895 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4ea390d4943e113867050d70be6a947e = $(`<div id="html_4ea390d4943e113867050d70be6a947e" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Cheikh Al Islam       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.161136<br>         Long : -16.065802<br><b>Responsable:</b> Dr Pape Moustapha Fall<br><b>Telephone:</b> 77 556 05 62<br><b>Personnel:</b> 5 employes<br><b>Quartier:</b> MEDINA BAYE       </div>     </div></div>`)[0];
+                popup_813c2f4ab51be46dffc8801ee4b32895.setContent(html_4ea390d4943e113867050d70be6a947e);
+            
+        
+
+        marker_165e33c81fd14d786127c992cfe927ef.bindPopup(popup_813c2f4ab51be46dffc8801ee4b32895)
+        ;
+
+        
+    
+    
+            marker_165e33c81fd14d786127c992cfe927ef.bindTooltip(
+                `<div>
+                     🏥 Cheikh Al Islam
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_165e33c81fd14d786127c992cfe927ef.setIcon(div_icon_1baf13f139c3a79eec28ed79528b42d4);
+            
+    
+            var marker_bdf438e733970f151430977595260bdf = L.marker(
+                [14.163033, -16.06203],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_0b5d54e7c20c1aa117b3d7ca8c990640 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_9b614d9b47b58723e4a28ed7ffccf90b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f21c4c15eccff44d1e8e62b7dbc14800 = $(`<div id="html_f21c4c15eccff44d1e8e62b7dbc14800" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Fatoumata Zahara       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.163033<br>         Long : -16.062030<br><b>Responsable:</b> Dr Fatou Ousmane Niass<br><b>Telephone:</b> 33 941 74 91<br><b>Personnel:</b> 7 employes<br><b>Quartier:</b> MEDINA BAYE       </div>     </div></div>`)[0];
+                popup_9b614d9b47b58723e4a28ed7ffccf90b.setContent(html_f21c4c15eccff44d1e8e62b7dbc14800);
+            
+        
+
+        marker_bdf438e733970f151430977595260bdf.bindPopup(popup_9b614d9b47b58723e4a28ed7ffccf90b)
+        ;
+
+        
+    
+    
+            marker_bdf438e733970f151430977595260bdf.bindTooltip(
+                `<div>
+                     🏥 Fatoumata Zahara
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bdf438e733970f151430977595260bdf.setIcon(div_icon_0b5d54e7c20c1aa117b3d7ca8c990640);
+            
+    
+            var marker_a4ef0c152025bdae3cb3ad2ea0a76c46 = L.marker(
+                [14.166902, -16.061993],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_b3328cce5de1ecaed81b699c518560e1 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_51f858adf03cc6b4fa6a21b504421508 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4cc4f04788c26e234dc883a61d852820 = $(`<div id="html_4cc4f04788c26e234dc883a61d852820" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Mame Ibrahima Fall       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.166902<br>         Long : -16.061993<br><b>Quartier:</b> MEDINA BAYE       </div>     </div></div>`)[0];
+                popup_51f858adf03cc6b4fa6a21b504421508.setContent(html_4cc4f04788c26e234dc883a61d852820);
+            
+        
+
+        marker_a4ef0c152025bdae3cb3ad2ea0a76c46.bindPopup(popup_51f858adf03cc6b4fa6a21b504421508)
+        ;
+
+        
+    
+    
+            marker_a4ef0c152025bdae3cb3ad2ea0a76c46.bindTooltip(
+                `<div>
+                     🏥 Mame Ibrahima Fall
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a4ef0c152025bdae3cb3ad2ea0a76c46.setIcon(div_icon_b3328cce5de1ecaed81b699c518560e1);
+            
+    
+            var marker_9496273877ad08d13e224d6c14623701 = L.marker(
+                [14.159031, -16.065338],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_d0433a2d606b15448964346cff6e9e90 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_3f4997a8b7dfd0217dc44e8c769ae5e8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_edeb795874decd2f67640909792cdd70 = $(`<div id="html_edeb795874decd2f67640909792cdd70" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Medina Baye       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.159031<br>         Long : -16.065338<br><b>Responsable:</b> Dr Moustapha Dia<br><b>Telephone:</b> 33 941 10 22<br><b>Personnel:</b> 7 employes<br><b>Quartier:</b> MEDINA BAYE       </div>     </div></div>`)[0];
+                popup_3f4997a8b7dfd0217dc44e8c769ae5e8.setContent(html_edeb795874decd2f67640909792cdd70);
+            
+        
+
+        marker_9496273877ad08d13e224d6c14623701.bindPopup(popup_3f4997a8b7dfd0217dc44e8c769ae5e8)
+        ;
+
+        
+    
+    
+            marker_9496273877ad08d13e224d6c14623701.bindTooltip(
+                `<div>
+                     🏥 Medina Baye
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9496273877ad08d13e224d6c14623701.setIcon(div_icon_d0433a2d606b15448964346cff6e9e90);
+            
+    
+            var marker_b2303169f6985232c3f040949e040cb3 = L.marker(
+                [14.133215, -16.070823],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_2df4bf3574503dd06f46296820648a4e = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_856e9dcb52e903b4614c51106780d1ad = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e577d72809e6ecd13e46b8e93c2880b8 = $(`<div id="html_e577d72809e6ecd13e46b8e93c2880b8" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Noirot       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.133215<br>         Long : -16.070823<br><b>Quartier:</b> NDANGUANE       </div>     </div></div>`)[0];
+                popup_856e9dcb52e903b4614c51106780d1ad.setContent(html_e577d72809e6ecd13e46b8e93c2880b8);
+            
+        
+
+        marker_b2303169f6985232c3f040949e040cb3.bindPopup(popup_856e9dcb52e903b4614c51106780d1ad)
+        ;
+
+        
+    
+    
+            marker_b2303169f6985232c3f040949e040cb3.bindTooltip(
+                `<div>
+                     🏥 Noirot
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b2303169f6985232c3f040949e040cb3.setIcon(div_icon_2df4bf3574503dd06f46296820648a4e);
+            
+    
+            var marker_0bf8790298077263d4330da61e6eccb4 = L.marker(
+                [14.139002, -16.068478],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_c5085b7422f546309c424d906ec92808 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_bbb21b810119533ce2e2e7ce7cbea2b5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a07d6602bdb65ab1f3c060a14888211c = $(`<div id="html_a07d6602bdb65ab1f3c060a14888211c" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Boulevard       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.139002<br>         Long : -16.068478<br><b>Responsable:</b> Dr Mamadou Saliou Diallo<br><b>Telephone:</b> 77 514 65 37<br><b>Personnel:</b> 5 employes<br><b>Quartier:</b> NDAR BU NDAO       </div>     </div></div>`)[0];
+                popup_bbb21b810119533ce2e2e7ce7cbea2b5.setContent(html_a07d6602bdb65ab1f3c060a14888211c);
+            
+        
+
+        marker_0bf8790298077263d4330da61e6eccb4.bindPopup(popup_bbb21b810119533ce2e2e7ce7cbea2b5)
+        ;
+
+        
+    
+    
+            marker_0bf8790298077263d4330da61e6eccb4.bindTooltip(
+                `<div>
+                     🏥 Boulevard
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0bf8790298077263d4330da61e6eccb4.setIcon(div_icon_c5085b7422f546309c424d906ec92808);
+            
+    
+            var marker_7b19b9c4f41182af4310665417289ac3 = L.marker(
+                [14.175054, -16.074827],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_07a4bb35c23fe5a16ea077f2ca664e06 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_ff26f93bbd8fcfc1d0f5a40634c189a2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2bacb00e359c7336162852148be8834e = $(`<div id="html_2bacb00e359c7336162852148be8834e" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Ngane       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.175054<br>         Long : -16.074827<br><b>Responsable:</b> Dr Mor Dieng<br><b>Telephone:</b> 77 834 33 10<br><b>Personnel:</b> 3 employes<br><b>Quartier:</b> NGANE       </div>     </div></div>`)[0];
+                popup_ff26f93bbd8fcfc1d0f5a40634c189a2.setContent(html_2bacb00e359c7336162852148be8834e);
+            
+        
+
+        marker_7b19b9c4f41182af4310665417289ac3.bindPopup(popup_ff26f93bbd8fcfc1d0f5a40634c189a2)
+        ;
+
+        
+    
+    
+            marker_7b19b9c4f41182af4310665417289ac3.bindTooltip(
+                `<div>
+                     🏥 Ngane
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7b19b9c4f41182af4310665417289ac3.setIcon(div_icon_07a4bb35c23fe5a16ea077f2ca664e06);
+            
+    
+            var marker_eea782e619c45a33046d58a76933462b = L.marker(
+                [14.153841, -16.075727],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_ba57db5b62cd508bfd27cf20e4d69589 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_17c8638e6f723560b635b33b3d99c9ac = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_587f919760ca31948c6f996cb46da62e = $(`<div id="html_587f919760ca31948c6f996cb46da62e" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Passoire       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.153841<br>         Long : -16.075727<br><b>Quartier:</b> NON RENSEIGNÉ       </div>     </div></div>`)[0];
+                popup_17c8638e6f723560b635b33b3d99c9ac.setContent(html_587f919760ca31948c6f996cb46da62e);
+            
+        
+
+        marker_eea782e619c45a33046d58a76933462b.bindPopup(popup_17c8638e6f723560b635b33b3d99c9ac)
+        ;
+
+        
+    
+    
+            marker_eea782e619c45a33046d58a76933462b.bindTooltip(
+                `<div>
+                     🏥 Passoire
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eea782e619c45a33046d58a76933462b.setIcon(div_icon_ba57db5b62cd508bfd27cf20e4d69589);
+            
+    
+            var marker_dd06c5e9976d61e1c95ca28aba282342 = L.marker(
+                [14.16553, -16.079943],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_63b4563daa7d92808661120b91ee2af5 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_da7c3d25ac0de3ab091179751f15f68e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_988fcb4fdb21289c70ae42c394b55bc4 = $(`<div id="html_988fcb4fdb21289c70ae42c394b55bc4" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Carrefour Occas       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.165530<br>         Long : -16.079943<br><b>Responsable:</b> Dr Michael Diouf<br><b>Telephone:</b> 77 566 63 61<br><b>Personnel:</b> 7 employes<br><b>Quartier:</b> OCCAS       </div>     </div></div>`)[0];
+                popup_da7c3d25ac0de3ab091179751f15f68e.setContent(html_988fcb4fdb21289c70ae42c394b55bc4);
+            
+        
+
+        marker_dd06c5e9976d61e1c95ca28aba282342.bindPopup(popup_da7c3d25ac0de3ab091179751f15f68e)
+        ;
+
+        
+    
+    
+            marker_dd06c5e9976d61e1c95ca28aba282342.bindTooltip(
+                `<div>
+                     🏥 Carrefour Occas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dd06c5e9976d61e1c95ca28aba282342.setIcon(div_icon_63b4563daa7d92808661120b91ee2af5);
+            
+    
+            var marker_124f751d4d7a5612284cccf95f3c9a53 = L.marker(
+                [14.159005, -16.099294],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_beb371d5482f5042c29cbbfcb6b7a009 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_2edeab1bad4e584c87dc41379bab2b50 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7d81e5f921afdf8e49483b9af453d12e = $(`<div id="html_7d81e5f921afdf8e49483b9af453d12e" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Parcelles Assainies       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.159005<br>         Long : -16.099294<br><b>Responsable:</b> Dr Masaer Ngom<br><b>Telephone:</b> 77 698 35 21<br><b>Personnel:</b> 7 employes<br><b>Quartier:</b> PARCELLES ASSAINIES       </div>     </div></div>`)[0];
+                popup_2edeab1bad4e584c87dc41379bab2b50.setContent(html_7d81e5f921afdf8e49483b9af453d12e);
+            
+        
+
+        marker_124f751d4d7a5612284cccf95f3c9a53.bindPopup(popup_2edeab1bad4e584c87dc41379bab2b50)
+        ;
+
+        
+    
+    
+            marker_124f751d4d7a5612284cccf95f3c9a53.bindTooltip(
+                `<div>
+                     🏥 Parcelles Assainies
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_124f751d4d7a5612284cccf95f3c9a53.setIcon(div_icon_beb371d5482f5042c29cbbfcb6b7a009);
+            
+    
+            var marker_25bdc80d90cc9e27180d216de5063b6f = L.marker(
+                [14.164774, -16.075149],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_2e2d9c3af26e88dfd15bb5907af90d08 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_756d3a1e48d0d58301af63024a2ca6eb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8944fdaa534abbf79ee743b52d62cd17 = $(`<div id="html_8944fdaa534abbf79ee743b52d62cd17" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Sokhna Diarra       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.164774<br>         Long : -16.075149<br><b>Responsable:</b> Dr Cheikh Tidiane Tall<br><b>Telephone:</b> 77 941 17 17<br><b>Personnel:</b> 6 employes<br><b>Quartier:</b> SAM       </div>     </div></div>`)[0];
+                popup_756d3a1e48d0d58301af63024a2ca6eb.setContent(html_8944fdaa534abbf79ee743b52d62cd17);
+            
+        
+
+        marker_25bdc80d90cc9e27180d216de5063b6f.bindPopup(popup_756d3a1e48d0d58301af63024a2ca6eb)
+        ;
+
+        
+    
+    
+            marker_25bdc80d90cc9e27180d216de5063b6f.bindTooltip(
+                `<div>
+                     🏥 Sokhna Diarra
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_25bdc80d90cc9e27180d216de5063b6f.setIcon(div_icon_2e2d9c3af26e88dfd15bb5907af90d08);
+            
+    
+            var marker_54a328df097e74cc82130007c0d665ff = L.marker(
+                [14.152265, -16.088385],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_56544566b7baa05e93928242c58a869d = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_4753520f9027796d665e4ccfb273a944 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_44eee3eb2c9b1edd4a441248b044acd4 = $(`<div id="html_44eee3eb2c9b1edd4a441248b044acd4" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Imam Hassan Cisse       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.152265<br>         Long : -16.088385<br><b>Responsable:</b> Dr Ibrahima Diop<br><b>Telephone:</b> 77 488 95 95<br><b>Personnel:</b> 6 employes<br><b>Quartier:</b> SARA       </div>     </div></div>`)[0];
+                popup_4753520f9027796d665e4ccfb273a944.setContent(html_44eee3eb2c9b1edd4a441248b044acd4);
+            
+        
+
+        marker_54a328df097e74cc82130007c0d665ff.bindPopup(popup_4753520f9027796d665e4ccfb273a944)
+        ;
+
+        
+    
+    
+            marker_54a328df097e74cc82130007c0d665ff.bindTooltip(
+                `<div>
+                     🏥 Imam Hassan Cisse
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_54a328df097e74cc82130007c0d665ff.setIcon(div_icon_56544566b7baa05e93928242c58a869d);
+            
+    
+            var marker_9cedc929f3ac4b4d4492a4e3319fd2bc = L.marker(
+                [14.154382, -16.091999],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_c2c0265fce8f42fb11100fc490768f33 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_a6387cdbb237025f90f2d8e6bb6801f6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_34c34090f4abf815ef3ce5a218a9f64b = $(`<div id="html_34c34090f4abf815ef3ce5a218a9f64b" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Matlabu Chifai       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.154382<br>         Long : -16.091999<br><b>Responsable:</b> Dr Alioune Seck<br><b>Telephone:</b> 77 859 33 65<br><b>Personnel:</b> 5 employes<br><b>Quartier:</b> SARA       </div>     </div></div>`)[0];
+                popup_a6387cdbb237025f90f2d8e6bb6801f6.setContent(html_34c34090f4abf815ef3ce5a218a9f64b);
+            
+        
+
+        marker_9cedc929f3ac4b4d4492a4e3319fd2bc.bindPopup(popup_a6387cdbb237025f90f2d8e6bb6801f6)
+        ;
+
+        
+    
+    
+            marker_9cedc929f3ac4b4d4492a4e3319fd2bc.bindTooltip(
+                `<div>
+                     🏥 Matlabu Chifai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9cedc929f3ac4b4d4492a4e3319fd2bc.setIcon(div_icon_c2c0265fce8f42fb11100fc490768f33);
+            
+    
+            var marker_63edafbaba1aa2d9c2baeb6b77184422 = L.marker(
+                [14.151845, -16.08326],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_4d52bf319a10e81e7a520ca435cca808 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_c678ced82aafe87a62389bfd0cfdb30d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d3f563f0efc625b6479c314634994013 = $(`<div id="html_d3f563f0efc625b6479c314634994013" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Sidi Kharachi       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.151845<br>         Long : -16.083260<br><b>Responsable:</b> Dr Maleye Diagne<br><b>Telephone:</b> 78 633 43 98<br><b>Personnel:</b> 3 employes<br><b>Quartier:</b> SARA       </div>     </div></div>`)[0];
+                popup_c678ced82aafe87a62389bfd0cfdb30d.setContent(html_d3f563f0efc625b6479c314634994013);
+            
+        
+
+        marker_63edafbaba1aa2d9c2baeb6b77184422.bindPopup(popup_c678ced82aafe87a62389bfd0cfdb30d)
+        ;
+
+        
+    
+    
+            marker_63edafbaba1aa2d9c2baeb6b77184422.bindTooltip(
+                `<div>
+                     🏥 Sidi Kharachi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_63edafbaba1aa2d9c2baeb6b77184422.setIcon(div_icon_4d52bf319a10e81e7a520ca435cca808);
+            
+    
+            var marker_8d1aa86db164ff4453c3cc38e3b07236 = L.marker(
+                [14.159267, -16.099323],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_f3ef3d8aa876d90ed2002980a010a8b7 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_e8546c43b0b35bd73b5e880ae7fb6895 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4390bf6ef509aa07006c7616c7aeb7e3 = $(`<div id="html_4390bf6ef509aa07006c7616c7aeb7e3" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Sarra Ndigue Faye       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.159267<br>         Long : -16.099323<br><b>Quartier:</b> SARRA       </div>     </div></div>`)[0];
+                popup_e8546c43b0b35bd73b5e880ae7fb6895.setContent(html_4390bf6ef509aa07006c7616c7aeb7e3);
+            
+        
+
+        marker_8d1aa86db164ff4453c3cc38e3b07236.bindPopup(popup_e8546c43b0b35bd73b5e880ae7fb6895)
+        ;
+
+        
+    
+    
+            marker_8d1aa86db164ff4453c3cc38e3b07236.bindTooltip(
+                `<div>
+                     🏥 Sarra Ndigue Faye
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8d1aa86db164ff4453c3cc38e3b07236.setIcon(div_icon_f3ef3d8aa876d90ed2002980a010a8b7);
+            
+    
+            var marker_8a3088d869ef938d8d14ccda5710425c = L.marker(
+                [14.157575, -16.075773],
+                {
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var div_icon_ac5fb0de3489c95134b9cbdb10feaa9b = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_e2a63940d7280e7740875a5ac37c3b15 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3a3dc848404c089fd9171a8188ba9c26 = $(`<div id="html_3a3dc848404c089fd9171a8188ba9c26" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Poppins,Arial,sans-serif;min-width:240px;">       <div style="background:linear-gradient(135deg,#0d8a4f,#00c853);                   color:white;padding:12px 16px;border-radius:10px 10px 0 0;                   font-size:14px;font-weight:700;text-align:center;">         Du Lycee       </div>       <div style="background:#f0fdf4;padding:12px 16px;                   border:1px solid #bbf7d0;border-top:none;                   border-radius:0 0 10px 10px;font-size:12px;color:#333;">         <b>Coordonnees GPS</b><br>         Lat  : 14.157575<br>         Long : -16.075773<br><b>Responsable:</b> Dr Alioune Badara Ndiaye<br><b>Telephone:</b> 77 443 49 75<br><b>Personnel:</b> 3 employes<br><b>Quartier:</b> TABANGOYE       </div>     </div></div>`)[0];
+                popup_e2a63940d7280e7740875a5ac37c3b15.setContent(html_3a3dc848404c089fd9171a8188ba9c26);
+            
+        
+
+        marker_8a3088d869ef938d8d14ccda5710425c.bindPopup(popup_e2a63940d7280e7740875a5ac37c3b15)
+        ;
+
+        
+    
+    
+            marker_8a3088d869ef938d8d14ccda5710425c.bindTooltip(
+                `<div>
+                     🏥 Du Lycee
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8a3088d869ef938d8d14ccda5710425c.setIcon(div_icon_ac5fb0de3489c95134b9cbdb10feaa9b);
+            
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+        
+    
+            var tile_layer_c97f378d463368264e500b862b0c82f1 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_45fb67175fdf88d6768e9e663ce547a8 = new L.Control.MiniMap(
+                tile_layer_c97f378d463368264e500b862b0c82f1,
+                {
+  "position": "bottomleft",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_0c49447a59d6ac1f2426d4929b7af4b8.addControl(mini_map_45fb67175fdf88d6768e9e663ce547a8);
+        
+    
+            var layer_control_b2fb284e96b0544ac86de7d62a1ad237_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_28b10f54715d2aa75a57abe7a20490a6,
+                    "OpenStreetMap" : tile_layer_f2683e18da6279dcdb2ba6dbdceb278f,
+                    "Sombre" : tile_layer_22a9c22d5b5409ff21dca3e97bd195b9,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_b2fb284e96b0544ac86de7d62a1ad237 = L.control.layers(
+                layer_control_b2fb284e96b0544ac86de7d62a1ad237_layers.base_layers,
+                layer_control_b2fb284e96b0544ac86de7d62a1ad237_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_0c49447a59d6ac1f2426d4929b7af4b8);
+
+        
+</script>
+</html>

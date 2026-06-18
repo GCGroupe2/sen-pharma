@@ -1,0 +1,2837 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_78dc6502aad05b312406eab43355faff {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+</head>
+<body>
+    
+    
+<div style="position:fixed;top:12px;left:50%;transform:translateX(-50%);
+            z-index:9999;background:rgba(15,32,39,0.95);border-radius:14px;
+            padding:12px 28px;box-shadow:0 4px 20px rgba(0,0,0,.4);
+            font-family:Poppins,Arial,sans-serif;text-align:center;
+            border-bottom:4px solid #00c853;">
+  <div style="font-size:17px;font-weight:700;color:#00c853;">
+    <i class="fas fa-capsules"></i> SEN PHARMA — Accessibilite des pharmacies
+  </div>
+  <div style="font-size:11px;color:#94a3b8;margin-top:4px;">
+    Zones de couverture · 500m / 1000m / 2000m · Kaolack
+  </div>
+</div>
+    <div style="position:fixed;bottom:25px;right:12px;z-index:9999;background:rgba(15,32,39,0.95);border-radius:14px;padding:16px 20px;box-shadow:0 4px 20px rgba(0,0,0,.4);font-family:Poppins,Arial,sans-serif;min-width:240px;border-left:4px solid #00c853;color:#f1f5f9;"><div style="font-size:13px;font-weight:700;color:#00c853;margin-bottom:10px;">Zones de couverture</div><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><div style="width:20px;height:20px;border-radius:50%;background:rgba(0,200,83,0.25);border:2px solid #00c853;"></div><span style="font-size:12px;">500m  (~6 min a pied)</span></div><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><div style="width:20px;height:20px;border-radius:50%;background:rgba(245,158,11,0.2);border:2px solid #f59e0b;"></div><span style="font-size:12px;">1000m (~12 min a pied)</span></div><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><div style="width:20px;height:20px;border-radius:50%;background:rgba(239,68,68,0.15);border:2px solid #ef4444;"></div><span style="font-size:12px;">2000m (~25 min a pied)</span></div><hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:10px 0;"><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><div style="width:22px;height:22px;background:linear-gradient(145deg,#00c853,#0d8a4f);border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid white;box-shadow:0 2px 6px rgba(0,200,83,.4);"></div><span style="font-size:12px;">Pharmacie</span></div><hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:10px 0;"><div style="font-size:11px;color:#94a3b8;">Total : <b style="color:#00c853;">41</b> pharmacies</div></div>
+    
+            <div class="folium-map" id="map_78dc6502aad05b312406eab43355faff" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_78dc6502aad05b312406eab43355faff = L.map(
+                "map_78dc6502aad05b312406eab43355faff",
+                {
+                    center: [14.149290634146338, -16.079071829268294],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_8894ffd87f9d24c937955439366d94d4 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_8894ffd87f9d24c937955439366d94d4.addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var tile_layer_f886576b4337d2a23880152ba57eaba3 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f886576b4337d2a23880152ba57eaba3.addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var tile_layer_f662620e5cb8fa3e89fa1c61f07498d3 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f662620e5cb8fa3e89fa1c61f07498d3.addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_c81f90016d2d6ac29cec6ee2b46761e2 = L.circle(
+                [14.139045, -16.062808],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_4cda91cf09ab5648d59ec0a4973b1d2b = L.circle(
+                [14.139045, -16.062808],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_fba2a45ed33982a264d2ca98aa8928ec = L.circle(
+                [14.139045, -16.062808],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_5876facbe4c9637a140ee927d50ebb55 = L.circle(
+                [14.146983, -16.086915],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_835acdf396a6c489abcbec5dd75bc52e = L.circle(
+                [14.146983, -16.086915],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_4bc08482c9ad0f3dafff245c138e4df2 = L.circle(
+                [14.146983, -16.086915],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_fa11cff0a9cc4bfebff29dc5c3f300b8 = L.circle(
+                [14.146964, -16.091148],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_2e3325858b5953191aea1b6893b9e9b1 = L.circle(
+                [14.146964, -16.091148],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_046bb32901ce3874739dc1ae38fb8763 = L.circle(
+                [14.146964, -16.091148],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_e0d6e4b4a2fedcf5871c8cc2face55d7 = L.circle(
+                [14.16325, -16.084212],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_27d47cbde9d5abd502d4abb6aa408bd9 = L.circle(
+                [14.16325, -16.084212],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_2057fee6af1b2aee98c16bd16d0be5bd = L.circle(
+                [14.16325, -16.084212],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_54b9dec20b015b63348b0e52c90bd313 = L.circle(
+                [14.155981, -16.108081],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_35719383485581fb55497b7b0496480a = L.circle(
+                [14.155981, -16.108081],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_8d7eb507bce015175ebcec152fc69bcf = L.circle(
+                [14.155981, -16.108081],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_8e416f39677d5ca2cf6156aa8e38d1b3 = L.circle(
+                [14.145076, -16.068701],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_5a4e40f5537086ebc577a446f05daeec = L.circle(
+                [14.145076, -16.068701],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_abdd54a048960e8e58cb10c54517b965 = L.circle(
+                [14.145076, -16.068701],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_620f5e2a6bf57975988df17d2d30976a = L.circle(
+                [14.151865, -16.068751],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_4d6b2db07ece07ffb48971b9590c8f56 = L.circle(
+                [14.151865, -16.068751],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_f3d8711e9c32ea4f348f3a3123e88440 = L.circle(
+                [14.151865, -16.068751],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_51d57e16447ec0a180106c41381f17b1 = L.circle(
+                [14.172641, -16.139349],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_55fa587449ece92005392f9367e591e0 = L.circle(
+                [14.172641, -16.139349],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_1c3b78db9098407660055f782ca08aa3 = L.circle(
+                [14.172641, -16.139349],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_6557275e5914eef622f7c07dfd99f6fa = L.circle(
+                [14.141876, -16.080813],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_fcbac21b114b170a7cf9f4d1019c9fdd = L.circle(
+                [14.141876, -16.080813],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_2afbfc9b51e5ab095ca22221f7febdaf = L.circle(
+                [14.141876, -16.080813],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_7ce8cb721882b1af55698beb20b8db13 = L.circle(
+                [14.147685, -16.081776],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_06c1e68585c9f3c75ada3686ea3ac2ec = L.circle(
+                [14.147685, -16.081776],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_085b65a7f886fc107071429dcfe25d9c = L.circle(
+                [14.147685, -16.081776],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_dfb5839a69a0d1ac61c5f4fc848284ca = L.circle(
+                [14.145268, -16.076317],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_dd7b3c79fc9abc9188b3c1df554ca543 = L.circle(
+                [14.145268, -16.076317],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_dbbd75a136b040f32e58b95e2233eaa7 = L.circle(
+                [14.145268, -16.076317],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_81994ff0300bde9abf924552ffff48f8 = L.circle(
+                [14.142578, -16.083494],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_23f8d82d9975b0e38670249262f5a36b = L.circle(
+                [14.142578, -16.083494],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_d0275809a22db0d0d05587d6abf00612 = L.circle(
+                [14.142578, -16.083494],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_3bf795dba14535073cc1279c222ab271 = L.circle(
+                [14.138556, -16.079213],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_970efbfc7a80143c09b1052698c2b089 = L.circle(
+                [14.138556, -16.079213],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_f366623f8a5d2d156a77bb1f5e08bb34 = L.circle(
+                [14.138556, -16.079213],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_35a648a0e63befca3cf8d15d3edc5edf = L.circle(
+                [14.137983, -16.073985],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_678a40336b821f151438f6470f751f9f = L.circle(
+                [14.137983, -16.073985],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_4f3e4091bbef6df3804bec18abab42a1 = L.circle(
+                [14.137983, -16.073985],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_637410eefbc879b874da9202f7aa9997 = L.circle(
+                [14.135051, -16.076603],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_d45d368f99efddd59646f18107fa51ca = L.circle(
+                [14.135051, -16.076603],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_102ab7c0ba3786a2a8a714db77218977 = L.circle(
+                [14.135051, -16.076603],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_07e43a0629454bf6a3d4cd5f84099a16 = L.circle(
+                [14.137342, -16.077781],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_f3636eb91df76dc5734db244db975ef0 = L.circle(
+                [14.137342, -16.077781],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_92846f6d8e89c73bb4323f91a49648a3 = L.circle(
+                [14.137342, -16.077781],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_acc648e9662c0e62f6818dba919d11ef = L.circle(
+                [14.136416, -16.076544],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_529319e2f353a5700424d08fe6dda322 = L.circle(
+                [14.136416, -16.076544],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_6e2d5020cb103c08f3cc723904cdcbf5 = L.circle(
+                [14.136416, -16.076544],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_6ecf490e890bcda2bf1836ff23fc183f = L.circle(
+                [14.134103, -16.072374],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_aaef308270f4322fb463df336c969123 = L.circle(
+                [14.134103, -16.072374],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_843e0f7ebcf20fe273f5c8f74a9bbd4a = L.circle(
+                [14.134103, -16.072374],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_393636d0a0f262f24a5bad9a82f02c39 = L.circle(
+                [14.137162, -16.077548],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_45f8d4c08efe0837342f2db1878bcce1 = L.circle(
+                [14.137162, -16.077548],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_418c2267d45f2371deebc825df9b3e7d = L.circle(
+                [14.137162, -16.077548],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_c0e821a721d322b54137632c553e6b08 = L.circle(
+                [14.138895, -16.072174],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_d1c4f6d6323ee84a6c41b427b8ad7247 = L.circle(
+                [14.138895, -16.072174],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_e7835631a5846c9e25774cc96638de8a = L.circle(
+                [14.138895, -16.072174],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_c11eb84d57d9226e1291851b6f5fb693 = L.circle(
+                [14.139943, -16.074319],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_ed5b2a8f1b63d53c45e1ddda1d861ee6 = L.circle(
+                [14.139943, -16.074319],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_3ac4d5f7f37bdc413b60ee5e7fb58e70 = L.circle(
+                [14.139943, -16.074319],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_d5fd9783b4a775103c93235bf8befbdd = L.circle(
+                [14.136739, -16.073081],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_b678b213f13af7fab8886ea5f5c31f10 = L.circle(
+                [14.136739, -16.073081],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_95b18008a118b12044bd2c91c7ecbf9b = L.circle(
+                [14.136739, -16.073081],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_99e37304e690e45d389674d2c60899c6 = L.circle(
+                [14.135192, -16.073481],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_3aa04aadf395801fc15f0435d63d14f4 = L.circle(
+                [14.135192, -16.073481],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_ea46c6a89f9d64a79dce935b744514df = L.circle(
+                [14.135192, -16.073481],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_27c6168e3dd25b931280aec6d8c43715 = L.circle(
+                [14.140458, -16.076359],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_550c71b275c9995531ae7059ef582ffe = L.circle(
+                [14.140458, -16.076359],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_1a051af7cef836fb6693ba925fc70cc8 = L.circle(
+                [14.140458, -16.076359],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_f65432039e138354cd3e408199cd81c7 = L.circle(
+                [14.158007, -16.067974],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_3a8b8ff2dcbd98f4dad94095368e1d9c = L.circle(
+                [14.158007, -16.067974],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_2a853064b7f3dbf4a7e21457cf04cd4c = L.circle(
+                [14.158007, -16.067974],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_26feb14e86acac4025bb5d4f37542f2a = L.circle(
+                [14.161136, -16.065802],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_c7afe867ca91f1f96d1307f8f4a6f3ca = L.circle(
+                [14.161136, -16.065802],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_50cdc554bc8554a0dc2e456b7ab50e9c = L.circle(
+                [14.161136, -16.065802],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_45142136b25c1639b1f1ee066dc14319 = L.circle(
+                [14.163033, -16.06203],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_8d3d6c83b4f7c0b5c990a699aced2ca9 = L.circle(
+                [14.163033, -16.06203],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_0b636b2c97888de2c3adff14e243676a = L.circle(
+                [14.163033, -16.06203],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_b5f3d51df5c38e3cbece386a0f89e2f7 = L.circle(
+                [14.166902, -16.061993],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_3ced1a6d7138a308163fb285431a7b05 = L.circle(
+                [14.166902, -16.061993],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_ea7d224445ae9e262fca2ecd24e5bf71 = L.circle(
+                [14.166902, -16.061993],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_1cdc934e5bef692000165c0ee1ed98d7 = L.circle(
+                [14.159031, -16.065338],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_8ffdd6f885ddd53e55cb1055e4783168 = L.circle(
+                [14.159031, -16.065338],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_d3bc27b1fbe3cc0d6a5de94ec050afa3 = L.circle(
+                [14.159031, -16.065338],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_610beb56808e172b4fd53d2df032ef8d = L.circle(
+                [14.133215, -16.070823],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_dbf1018b96046ecbc2d4c662f19f73c7 = L.circle(
+                [14.133215, -16.070823],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_a5631c91556a55dc37cf7fdda4eb351c = L.circle(
+                [14.133215, -16.070823],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_b329cbd751ea38dbf48b57a6ef0ca9a7 = L.circle(
+                [14.139002, -16.068478],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_06fe39f0f5ac2162a39dde25fef9b708 = L.circle(
+                [14.139002, -16.068478],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_31269cd2d4a694fc56a8ad412606b46c = L.circle(
+                [14.139002, -16.068478],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_3da30cee745980acde326dcbec2a1a1c = L.circle(
+                [14.175054, -16.074827],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_856c8e133e0f13470c78e7a85177577f = L.circle(
+                [14.175054, -16.074827],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_216b6214d6c9f3c03ec2e365dd128970 = L.circle(
+                [14.175054, -16.074827],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_2a38008725695967dde0aa90dff017dd = L.circle(
+                [14.153841, -16.075727],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_72974380e167aa3b9d855c28c6935fe7 = L.circle(
+                [14.153841, -16.075727],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_19a3a35f324693fe4067c7ab4c0c6fe1 = L.circle(
+                [14.153841, -16.075727],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_3062b4e475a10c658ec8c27c9ecc9c6f = L.circle(
+                [14.16553, -16.079943],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_a95be6dcd63a0b2564f770cdf764073d = L.circle(
+                [14.16553, -16.079943],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_7f855d42c544878bbb400e5404077f00 = L.circle(
+                [14.16553, -16.079943],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_ef732f6e299e071821ed7f91dbe6ceb9 = L.circle(
+                [14.159005, -16.099294],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_3667e2771db2f4adf22dd77726b7a4e6 = L.circle(
+                [14.159005, -16.099294],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_6dcd18daa9d936233244fdd55009ac5c = L.circle(
+                [14.159005, -16.099294],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_811cfa8b36e0f3a4dc225f2d40c5de6d = L.circle(
+                [14.164774, -16.075149],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_493f583f7d695deca2a0f38a95551615 = L.circle(
+                [14.164774, -16.075149],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_cdc15ad49d5ba9da9ecdd9e0e29f68de = L.circle(
+                [14.164774, -16.075149],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_6b6228a42ecfd212e7d96b40caa90b54 = L.circle(
+                [14.152265, -16.088385],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_2a2ffb5f3bea05680144bda1a742da03 = L.circle(
+                [14.152265, -16.088385],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_c661b923522af8b830c567ea5dd7a1e8 = L.circle(
+                [14.152265, -16.088385],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_af01e56d60763486ea594a7eb78e6806 = L.circle(
+                [14.154382, -16.091999],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_e758745a837c5b042abb2f31ca58e185 = L.circle(
+                [14.154382, -16.091999],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_375859dfb774d533a6989653fe2e4715 = L.circle(
+                [14.154382, -16.091999],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_5132b82fb5402c253296c5b2e905ca7e = L.circle(
+                [14.151845, -16.08326],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_cdea820ba656eacc1f44016faac93a98 = L.circle(
+                [14.151845, -16.08326],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_58ad2005fb6b5eed5bbeb126182f0a8a = L.circle(
+                [14.151845, -16.08326],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_041cb24958d247ec2e53c11408884902 = L.circle(
+                [14.159267, -16.099323],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_f6eb26979092453a88615a542d94fbcf = L.circle(
+                [14.159267, -16.099323],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_07a04311c03c40e44cdf2adcbce8c98c = L.circle(
+                [14.159267, -16.099323],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_3f3ee619e62616379cbc3b2d1a22f84d = L.circle(
+                [14.157575, -16.075773],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.04, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_a32a584d08b13b2f0507b39a53f5c33b = L.circle(
+                [14.157575, -16.075773],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1000, "stroke": true, "weight": 0}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var circle_af2785c999527d08831197432eebfe49 = L.circle(
+                [14.157575, -16.075773],
+                {"bubblingMouseEvents": true, "color": "#00c853", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00c853", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 1}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var marker_28ed58d59305cc98721e07cd6d93a903 = L.marker(
+                [14.139045, -16.062808],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_82d9ca344b30d9fc25f9693e9f03ee6b = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_bc0c54cb32df1971c780f67ae35dd1ff = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6d10ee2922b1866333105513e756b01c = $(`<div id="html_6d10ee2922b1866333105513e756b01c" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Tokio Ndiolefen</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.139045<br>Long : -16.062808<br><b>Quartier:</b> ABATTOIR NDIOLEFEN<br><b>Responsable:</b> Dr Aliou Dia<br><b>Telephone:</b> 78 501 38 60<br><b>Personnel:</b> 6 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_bc0c54cb32df1971c780f67ae35dd1ff.setContent(html_6d10ee2922b1866333105513e756b01c);
+            
+        
+
+        marker_28ed58d59305cc98721e07cd6d93a903.bindPopup(popup_bc0c54cb32df1971c780f67ae35dd1ff)
+        ;
+
+        
+    
+    
+            marker_28ed58d59305cc98721e07cd6d93a903.bindTooltip(
+                `<div>
+                     🏥 Tokio Ndiolefen
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_28ed58d59305cc98721e07cd6d93a903.setIcon(div_icon_82d9ca344b30d9fc25f9693e9f03ee6b);
+            
+    
+            var marker_84cb7da7888c3b1dd6db8498c6c1a167 = L.marker(
+                [14.146983, -16.086915],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_0e20be8de4626cdfc13bf2fface2de8a = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_350c0bc4078e5fea1a51dc633ba758a5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0df0f07fdede476f46fdd0fa0e5a81f7 = $(`<div id="html_0df0f07fdede476f46fdd0fa0e5a81f7" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Kaolackoise</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.146983<br>Long : -16.086915<br><b>Quartier:</b> BONGRE 1<br><b>Responsable:</b> Dr Mbaye Gueye<br><b>Telephone:</b> 77 553 54 14<br><b>Personnel:</b> 8 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_350c0bc4078e5fea1a51dc633ba758a5.setContent(html_0df0f07fdede476f46fdd0fa0e5a81f7);
+            
+        
+
+        marker_84cb7da7888c3b1dd6db8498c6c1a167.bindPopup(popup_350c0bc4078e5fea1a51dc633ba758a5)
+        ;
+
+        
+    
+    
+            marker_84cb7da7888c3b1dd6db8498c6c1a167.bindTooltip(
+                `<div>
+                     🏥 Kaolackoise
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_84cb7da7888c3b1dd6db8498c6c1a167.setIcon(div_icon_0e20be8de4626cdfc13bf2fface2de8a);
+            
+    
+            var marker_deeeb9b5025c74690cbd5301c22192ed = L.marker(
+                [14.146964, -16.091148],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_38aff8129396e89ed38815cd3bbb2d99 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_b6545da4c0af9736eb3c20e1f22a5373 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a11335d45ffa010321f6b5dd89a7e8ca = $(`<div id="html_a11335d45ffa010321f6b5dd89a7e8ca" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Coumba Ndoffene Diouf</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.146964<br>Long : -16.091148<br><b>Quartier:</b> BONGRE 2<br><b>Responsable:</b> Dr Khar Diouf<br><b>Telephone:</b> 77 450 01 55<br><b>Personnel:</b> 7 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_b6545da4c0af9736eb3c20e1f22a5373.setContent(html_a11335d45ffa010321f6b5dd89a7e8ca);
+            
+        
+
+        marker_deeeb9b5025c74690cbd5301c22192ed.bindPopup(popup_b6545da4c0af9736eb3c20e1f22a5373)
+        ;
+
+        
+    
+    
+            marker_deeeb9b5025c74690cbd5301c22192ed.bindTooltip(
+                `<div>
+                     🏥 Coumba Ndoffene Diouf
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_deeeb9b5025c74690cbd5301c22192ed.setIcon(div_icon_38aff8129396e89ed38815cd3bbb2d99);
+            
+    
+            var marker_703c0c92b9cb4795737a851e513a0a96 = L.marker(
+                [14.16325, -16.084212],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_a0577c9dd3bbc845219eb8e4217ccbbd = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_f97ba3091f2b3c1e51a394f3c1fa6a54 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_647baec75cb5e42c4df83c7ff27bbb79 = $(`<div id="html_647baec75cb5e42c4df83c7ff27bbb79" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Bodian</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.163250<br>Long : -16.084212<br><b>Quartier:</b> BOUSTANE<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_f97ba3091f2b3c1e51a394f3c1fa6a54.setContent(html_647baec75cb5e42c4df83c7ff27bbb79);
+            
+        
+
+        marker_703c0c92b9cb4795737a851e513a0a96.bindPopup(popup_f97ba3091f2b3c1e51a394f3c1fa6a54)
+        ;
+
+        
+    
+    
+            marker_703c0c92b9cb4795737a851e513a0a96.bindTooltip(
+                `<div>
+                     🏥 Bodian
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_703c0c92b9cb4795737a851e513a0a96.setIcon(div_icon_a0577c9dd3bbc845219eb8e4217ccbbd);
+            
+    
+            var marker_b0f4d67dfc14e6599706f9f2c3f0027b = L.marker(
+                [14.155981, -16.108081],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_3abd44520154ae63c6c94b5ce0d07c76 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_dba688aea319ca48da87143a527647b9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a35adcb3a31e96813d56de138fade6f6 = $(`<div id="html_a35adcb3a31e96813d56de138fade6f6" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Yaye Mbosse Diallo</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.155981<br>Long : -16.108081<br><b>Quartier:</b> CAMP DES GARDES<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_dba688aea319ca48da87143a527647b9.setContent(html_a35adcb3a31e96813d56de138fade6f6);
+            
+        
+
+        marker_b0f4d67dfc14e6599706f9f2c3f0027b.bindPopup(popup_dba688aea319ca48da87143a527647b9)
+        ;
+
+        
+    
+    
+            marker_b0f4d67dfc14e6599706f9f2c3f0027b.bindTooltip(
+                `<div>
+                     🏥 Yaye Mbosse Diallo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b0f4d67dfc14e6599706f9f2c3f0027b.setIcon(div_icon_3abd44520154ae63c6c94b5ce0d07c76);
+            
+    
+            var marker_7d4ff175809166f6106758df4c3b9f7d = L.marker(
+                [14.145076, -16.068701],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_87695b5a6a56159d627f33ec829752a8 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_49445d74213da75ca7d2e7b5d570c233 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_04db41135a56e7d49bd32c0b74712218 = $(`<div id="html_04db41135a56e7d49bd32c0b74712218" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Maguette Beye</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.145076<br>Long : -16.068701<br><b>Quartier:</b> DIALEGNE<br><b>Responsable:</b> Dr Mamadou Ndiaye<br><b>Telephone:</b> 77 650 52 45<br><b>Personnel:</b> 7 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_49445d74213da75ca7d2e7b5d570c233.setContent(html_04db41135a56e7d49bd32c0b74712218);
+            
+        
+
+        marker_7d4ff175809166f6106758df4c3b9f7d.bindPopup(popup_49445d74213da75ca7d2e7b5d570c233)
+        ;
+
+        
+    
+    
+            marker_7d4ff175809166f6106758df4c3b9f7d.bindTooltip(
+                `<div>
+                     🏥 Maguette Beye
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7d4ff175809166f6106758df4c3b9f7d.setIcon(div_icon_87695b5a6a56159d627f33ec829752a8);
+            
+    
+            var marker_c815473c16673442615117106a82a945 = L.marker(
+                [14.151865, -16.068751],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_576e7bb34419ef2af4a0ef5592fac96e = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_8954a6e0007ae5121ee448e1770388d2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_613c4961a7a81574f13ca5c584fd92ca = $(`<div id="html_613c4961a7a81574f13ca5c584fd92ca" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Pape Dame Ndiaye</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.151865<br>Long : -16.068751<br><b>Quartier:</b> DIALEGNE<br><b>Responsable:</b> Dr Fatou Ndiaye<br><b>Telephone:</b> 33 941 71 71<br><b>Personnel:</b> 5 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_8954a6e0007ae5121ee448e1770388d2.setContent(html_613c4961a7a81574f13ca5c584fd92ca);
+            
+        
+
+        marker_c815473c16673442615117106a82a945.bindPopup(popup_8954a6e0007ae5121ee448e1770388d2)
+        ;
+
+        
+    
+    
+            marker_c815473c16673442615117106a82a945.bindTooltip(
+                `<div>
+                     🏥 Pape Dame Ndiaye
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c815473c16673442615117106a82a945.setIcon(div_icon_576e7bb34419ef2af4a0ef5592fac96e);
+            
+    
+            var marker_c00400384d7c8f778c1f62b6b48e7f1e = L.marker(
+                [14.172641, -16.139349],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_fd8d835f1f54e5f5ca26edcd2d22b924 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_b086b5aa998576eece6c3af4ce429df4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7c7909865edd96e03d50f7f6cf9c0832 = $(`<div id="html_7c7909865edd96e03d50f7f6cf9c0832" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Afourou</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.172641<br>Long : -16.139349<br><b>Quartier:</b> KABATOKI<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_b086b5aa998576eece6c3af4ce429df4.setContent(html_7c7909865edd96e03d50f7f6cf9c0832);
+            
+        
+
+        marker_c00400384d7c8f778c1f62b6b48e7f1e.bindPopup(popup_b086b5aa998576eece6c3af4ce429df4)
+        ;
+
+        
+    
+    
+            marker_c00400384d7c8f778c1f62b6b48e7f1e.bindTooltip(
+                `<div>
+                     🏥 Afourou
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c00400384d7c8f778c1f62b6b48e7f1e.setIcon(div_icon_fd8d835f1f54e5f5ca26edcd2d22b924);
+            
+    
+            var marker_0ee8f54d2aae17849dcf1558a97759e8 = L.marker(
+                [14.141876, -16.080813],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_39319d0c346b24a4043267b7a2abe5b9 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_ba7869c2aca4906346aba62ec0969bd8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_eb791708749e0e6cebad5b2b222bcdae = $(`<div id="html_eb791708749e0e6cebad5b2b222bcdae" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Baraka</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.141876<br>Long : -16.080813<br><b>Quartier:</b> KASNACK<br><b>Responsable:</b> Dr Maleye Diagne<br><b>Telephone:</b> 77 567 25 97<br><b>Personnel:</b> 7 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_ba7869c2aca4906346aba62ec0969bd8.setContent(html_eb791708749e0e6cebad5b2b222bcdae);
+            
+        
+
+        marker_0ee8f54d2aae17849dcf1558a97759e8.bindPopup(popup_ba7869c2aca4906346aba62ec0969bd8)
+        ;
+
+        
+    
+    
+            marker_0ee8f54d2aae17849dcf1558a97759e8.bindTooltip(
+                `<div>
+                     🏥 Baraka
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0ee8f54d2aae17849dcf1558a97759e8.setIcon(div_icon_39319d0c346b24a4043267b7a2abe5b9);
+            
+    
+            var marker_dd211457c675a2dd1e9a18c42b596daf = L.marker(
+                [14.147685, -16.081776],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_0c7fab0bba1206c64e985b206d436444 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_af8beaf9806129b3a0d09c319a284888 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_58166ba66216c39c5ce7cfe1fbb62c38 = $(`<div id="html_58166ba66216c39c5ce7cfe1fbb62c38" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Marche Bu Ndao</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.147685<br>Long : -16.081776<br><b>Quartier:</b> KASNACK<br><b>Responsable:</b> Dr Samb<br><b>Telephone:</b> 77 701 60 15<br><b>Personnel:</b> 9 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_af8beaf9806129b3a0d09c319a284888.setContent(html_58166ba66216c39c5ce7cfe1fbb62c38);
+            
+        
+
+        marker_dd211457c675a2dd1e9a18c42b596daf.bindPopup(popup_af8beaf9806129b3a0d09c319a284888)
+        ;
+
+        
+    
+    
+            marker_dd211457c675a2dd1e9a18c42b596daf.bindTooltip(
+                `<div>
+                     🏥 Marche Bu Ndao
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dd211457c675a2dd1e9a18c42b596daf.setIcon(div_icon_0c7fab0bba1206c64e985b206d436444);
+            
+    
+            var marker_6176ab3549f286feab06bb499c25403f = L.marker(
+                [14.145268, -16.076317],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_4e04f06900bc92f17f247dafa0b62d75 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_1d5ffaf1adb3a0c79e30442b4f142555 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b9d938db12484ea038a82266c7c6fabf = $(`<div id="html_b9d938db12484ea038a82266c7c6fabf" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Mbosse</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.145268<br>Long : -16.076317<br><b>Quartier:</b> KASNACK<br><b>Responsable:</b> Dr Oumar Tall<br><b>Telephone:</b> 77 564 78 70<br><b>Personnel:</b> 3 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_1d5ffaf1adb3a0c79e30442b4f142555.setContent(html_b9d938db12484ea038a82266c7c6fabf);
+            
+        
+
+        marker_6176ab3549f286feab06bb499c25403f.bindPopup(popup_1d5ffaf1adb3a0c79e30442b4f142555)
+        ;
+
+        
+    
+    
+            marker_6176ab3549f286feab06bb499c25403f.bindTooltip(
+                `<div>
+                     🏥 Mbosse
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6176ab3549f286feab06bb499c25403f.setIcon(div_icon_4e04f06900bc92f17f247dafa0b62d75);
+            
+    
+            var marker_3420902789f1017dd16c306d256ccd76 = L.marker(
+                [14.142578, -16.083494],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_3d586ff6a9d2b954028a7332d1dc5f64 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_24d541a10dd7eff08e5ffd314274b108 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_96d423ccfacfdcbaebf75bfae50c4110 = $(`<div id="html_96d423ccfacfdcbaebf75bfae50c4110" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Naby</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.142578<br>Long : -16.083494<br><b>Quartier:</b> KASNACK<br><b>Responsable:</b> Dr Ismaila Mayaro<br><b>Telephone:</b> 33 936 30 26<br><b>Personnel:</b> 3 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_24d541a10dd7eff08e5ffd314274b108.setContent(html_96d423ccfacfdcbaebf75bfae50c4110);
+            
+        
+
+        marker_3420902789f1017dd16c306d256ccd76.bindPopup(popup_24d541a10dd7eff08e5ffd314274b108)
+        ;
+
+        
+    
+    
+            marker_3420902789f1017dd16c306d256ccd76.bindTooltip(
+                `<div>
+                     🏥 Naby
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3420902789f1017dd16c306d256ccd76.setIcon(div_icon_3d586ff6a9d2b954028a7332d1dc5f64);
+            
+    
+            var marker_0954ea6a51508529999f9e1cabfa0a8a = L.marker(
+                [14.138556, -16.079213],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_3dc177427dd216493988d53c1c8772af = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_24a449a781ce2981fd5e466cf11b426b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_364c45124be5e5a33190f239bea8a96b = $(`<div id="html_364c45124be5e5a33190f239bea8a96b" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Sine</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.138556<br>Long : -16.079213<br><b>Quartier:</b> KASNACK<br><b>Responsable:</b> Dr Souleymane Ba<br><b>Telephone:</b> 77 243 11 11<br><b>Personnel:</b> 13 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_24a449a781ce2981fd5e466cf11b426b.setContent(html_364c45124be5e5a33190f239bea8a96b);
+            
+        
+
+        marker_0954ea6a51508529999f9e1cabfa0a8a.bindPopup(popup_24a449a781ce2981fd5e466cf11b426b)
+        ;
+
+        
+    
+    
+            marker_0954ea6a51508529999f9e1cabfa0a8a.bindTooltip(
+                `<div>
+                     🏥 Sine
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0954ea6a51508529999f9e1cabfa0a8a.setIcon(div_icon_3dc177427dd216493988d53c1c8772af);
+            
+    
+            var marker_3c54663303305a35c055755025c52435 = L.marker(
+                [14.137983, -16.073985],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_31e60122222d170fd3660c115fc04a08 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_43ba24f926524ddf7e8c2215d00d3c9c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c760d370f0a052b6e6933080d14cf6e0 = $(`<div id="html_c760d370f0a052b6e6933080d14cf6e0" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Boubakh</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.137983<br>Long : -16.073985<br><b>Quartier:</b> LEONA<br><b>Responsable:</b> Dr Assane Toure<br><b>Telephone:</b> 33 941 28 29<br><b>Personnel:</b> 8 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_43ba24f926524ddf7e8c2215d00d3c9c.setContent(html_c760d370f0a052b6e6933080d14cf6e0);
+            
+        
+
+        marker_3c54663303305a35c055755025c52435.bindPopup(popup_43ba24f926524ddf7e8c2215d00d3c9c)
+        ;
+
+        
+    
+    
+            marker_3c54663303305a35c055755025c52435.bindTooltip(
+                `<div>
+                     🏥 Boubakh
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3c54663303305a35c055755025c52435.setIcon(div_icon_31e60122222d170fd3660c115fc04a08);
+            
+    
+            var marker_02dc7607c4bb2188b5589968651a9936 = L.marker(
+                [14.135051, -16.076603],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_6121a4a41eaf0dabccf7f52e6b7a00ba = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_59bc6fd0955da7ffbff08fa34324c817 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4b471dc9491dcba9c3720c89d8994f42 = $(`<div id="html_4b471dc9491dcba9c3720c89d8994f42" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 El-Hadj Abdoulaye Niass</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.135051<br>Long : -16.076603<br><b>Quartier:</b> LEONA<br><b>Responsable:</b> Dr Mouhamadou El Hady Niass<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_59bc6fd0955da7ffbff08fa34324c817.setContent(html_4b471dc9491dcba9c3720c89d8994f42);
+            
+        
+
+        marker_02dc7607c4bb2188b5589968651a9936.bindPopup(popup_59bc6fd0955da7ffbff08fa34324c817)
+        ;
+
+        
+    
+    
+            marker_02dc7607c4bb2188b5589968651a9936.bindTooltip(
+                `<div>
+                     🏥 El-Hadj Abdoulaye Niass
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_02dc7607c4bb2188b5589968651a9936.setIcon(div_icon_6121a4a41eaf0dabccf7f52e6b7a00ba);
+            
+    
+            var marker_a164792c066d991a933475ef4019284c = L.marker(
+                [14.137342, -16.077781],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_b51eb86131916993451efb50241c0aee = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_521aa9255772117d9cf394f9ffead2f2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_82fc9751f3fdd8eaa42eadc9c48b4487 = $(`<div id="html_82fc9751f3fdd8eaa42eadc9c48b4487" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 El-Hadj Ahmed Gora Diop</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.137342<br>Long : -16.077781<br><b>Quartier:</b> LEONA<br><b>Responsable:</b> Dr Mouhamed Moctar Sow<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_521aa9255772117d9cf394f9ffead2f2.setContent(html_82fc9751f3fdd8eaa42eadc9c48b4487);
+            
+        
+
+        marker_a164792c066d991a933475ef4019284c.bindPopup(popup_521aa9255772117d9cf394f9ffead2f2)
+        ;
+
+        
+    
+    
+            marker_a164792c066d991a933475ef4019284c.bindTooltip(
+                `<div>
+                     🏥 El-Hadj Ahmed Gora Diop
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a164792c066d991a933475ef4019284c.setIcon(div_icon_b51eb86131916993451efb50241c0aee);
+            
+    
+            var marker_538d2ce237df57a2d383a9d627c06111 = L.marker(
+                [14.136416, -16.076544],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_481b03ef0028c87e1fe455775eaad231 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_db7cb19540ff50018b4cdfa8db6f80f1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d40576ef677ef0c0d67a110bad49b9c6 = $(`<div id="html_d40576ef677ef0c0d67a110bad49b9c6" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Elh Daouda Dia</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.136416<br>Long : -16.076544<br><b>Quartier:</b> LEONA<br><b>Responsable:</b> Dr Elh Abdoulaye Dieye<br><b>Telephone:</b> 77 450 01 35<br><b>Personnel:</b> 5 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_db7cb19540ff50018b4cdfa8db6f80f1.setContent(html_d40576ef677ef0c0d67a110bad49b9c6);
+            
+        
+
+        marker_538d2ce237df57a2d383a9d627c06111.bindPopup(popup_db7cb19540ff50018b4cdfa8db6f80f1)
+        ;
+
+        
+    
+    
+            marker_538d2ce237df57a2d383a9d627c06111.bindTooltip(
+                `<div>
+                     🏥 Elh Daouda Dia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_538d2ce237df57a2d383a9d627c06111.setIcon(div_icon_481b03ef0028c87e1fe455775eaad231);
+            
+    
+            var marker_066f50b74d6b63ca2b5687942c773533 = L.marker(
+                [14.134103, -16.072374],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_c654c738d1ec83013dfc00c37480277f = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_70c7db1e991351fdddbf9cd885378b8a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fd2eb7c3d033391f15eb57bd51247462 = $(`<div id="html_fd2eb7c3d033391f15eb57bd51247462" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Mame Diarra Bousso Mbacke</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.134103<br>Long : -16.072374<br><b>Quartier:</b> LEONA<br><b>Responsable:</b> Dr Makhoudia Gueye<br><b>Telephone:</b> 77 635 23 73<br><b>Personnel:</b> 1 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_70c7db1e991351fdddbf9cd885378b8a.setContent(html_fd2eb7c3d033391f15eb57bd51247462);
+            
+        
+
+        marker_066f50b74d6b63ca2b5687942c773533.bindPopup(popup_70c7db1e991351fdddbf9cd885378b8a)
+        ;
+
+        
+    
+    
+            marker_066f50b74d6b63ca2b5687942c773533.bindTooltip(
+                `<div>
+                     🏥 Mame Diarra Bousso Mbacke
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_066f50b74d6b63ca2b5687942c773533.setIcon(div_icon_c654c738d1ec83013dfc00c37480277f);
+            
+    
+            var marker_ac68f049b3ff713ebb794ebce60a2089 = L.marker(
+                [14.137162, -16.077548],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_422b07599c5ef5f92c128b0b82ccd3e7 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_6e40854ec38a0c0c2522c990ec0a7064 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d41ff031256c877a5dc83b9b67041e1d = $(`<div id="html_d41ff031256c877a5dc83b9b67041e1d" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Minebare</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.137162<br>Long : -16.077548<br><b>Quartier:</b> LEONA<br><b>Responsable:</b> Dr Mouhamadou Moctar Sar<br><b>Telephone:</b> 77 553 53 77<br><b>Personnel:</b> 9 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_6e40854ec38a0c0c2522c990ec0a7064.setContent(html_d41ff031256c877a5dc83b9b67041e1d);
+            
+        
+
+        marker_ac68f049b3ff713ebb794ebce60a2089.bindPopup(popup_6e40854ec38a0c0c2522c990ec0a7064)
+        ;
+
+        
+    
+    
+            marker_ac68f049b3ff713ebb794ebce60a2089.bindTooltip(
+                `<div>
+                     🏥 Minebare
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ac68f049b3ff713ebb794ebce60a2089.setIcon(div_icon_422b07599c5ef5f92c128b0b82ccd3e7);
+            
+    
+            var marker_45df16db81a1e713ad3e180cf51fab0f = L.marker(
+                [14.138895, -16.072174],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_d43abe3b915d100b03e0262fc4feb26a = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_75465ef1f2c29efbd25fdfdb840f1f0b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4dbe0bc966ee14064057e2245019fada = $(`<div id="html_4dbe0bc966ee14064057e2245019fada" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Moulaye Abdel Aziz</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.138895<br>Long : -16.072174<br><b>Quartier:</b> LEONA<br><b>Responsable:</b> Dr Djim Ndao Thiam<br><b>Telephone:</b> 78 585 01 62<br><b>Personnel:</b> 4 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_75465ef1f2c29efbd25fdfdb840f1f0b.setContent(html_4dbe0bc966ee14064057e2245019fada);
+            
+        
+
+        marker_45df16db81a1e713ad3e180cf51fab0f.bindPopup(popup_75465ef1f2c29efbd25fdfdb840f1f0b)
+        ;
+
+        
+    
+    
+            marker_45df16db81a1e713ad3e180cf51fab0f.bindTooltip(
+                `<div>
+                     🏥 Moulaye Abdel Aziz
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_45df16db81a1e713ad3e180cf51fab0f.setIcon(div_icon_d43abe3b915d100b03e0262fc4feb26a);
+            
+    
+            var marker_bb288c93e2162c2aa90f3277325d98ae = L.marker(
+                [14.139943, -16.074319],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_d8dc7ef67ab7793759143ec27f69e1f2 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_5dad3ce3e89469de316d7bb25d8ead69 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2956a2d4ac7bcb9eade51b490adbe01f = $(`<div id="html_2956a2d4ac7bcb9eade51b490adbe01f" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Principale</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.139943<br>Long : -16.074319<br><b>Quartier:</b> LEONA<br><b>Responsable:</b> Dr Khar Diouf<br><b>Telephone:</b> 77 914 63 43<br><b>Personnel:</b> 5 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_5dad3ce3e89469de316d7bb25d8ead69.setContent(html_2956a2d4ac7bcb9eade51b490adbe01f);
+            
+        
+
+        marker_bb288c93e2162c2aa90f3277325d98ae.bindPopup(popup_5dad3ce3e89469de316d7bb25d8ead69)
+        ;
+
+        
+    
+    
+            marker_bb288c93e2162c2aa90f3277325d98ae.bindTooltip(
+                `<div>
+                     🏥 Principale
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bb288c93e2162c2aa90f3277325d98ae.setIcon(div_icon_d8dc7ef67ab7793759143ec27f69e1f2);
+            
+    
+            var marker_0ec5f5d48737240129f648eae2d76062 = L.marker(
+                [14.136739, -16.073081],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_c622d4447f50583a70107fa5a010d588 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_5465964834144a357ad5012548fea8b6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9a9c465d18105c0dc600a005559da079 = $(`<div id="html_9a9c465d18105c0dc600a005559da079" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Rasululah</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.136739<br>Long : -16.073081<br><b>Quartier:</b> LEONA<br><b>Responsable:</b> Dr Cire Dieng<br><b>Telephone:</b> 77 306 09 60<br><b>Personnel:</b> 4 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_5465964834144a357ad5012548fea8b6.setContent(html_9a9c465d18105c0dc600a005559da079);
+            
+        
+
+        marker_0ec5f5d48737240129f648eae2d76062.bindPopup(popup_5465964834144a357ad5012548fea8b6)
+        ;
+
+        
+    
+    
+            marker_0ec5f5d48737240129f648eae2d76062.bindTooltip(
+                `<div>
+                     🏥 Rasululah
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0ec5f5d48737240129f648eae2d76062.setIcon(div_icon_c622d4447f50583a70107fa5a010d588);
+            
+    
+            var marker_3df62c0ed48d1974ae5f4d329973c219 = L.marker(
+                [14.135192, -16.073481],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_baa492be8899ed8f25aab7fd5f0a7887 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_9548cad8f4066042295baf2a39f4e506 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cff3065069f84800bde9df014f8405cc = $(`<div id="html_cff3065069f84800bde9df014f8405cc" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Saloum</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.135192<br>Long : -16.073481<br><b>Quartier:</b> LEONA<br><b>Responsable:</b> Dr Mamadou Seck<br><b>Telephone:</b> 77 577 05 56<br><b>Personnel:</b> 8 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_9548cad8f4066042295baf2a39f4e506.setContent(html_cff3065069f84800bde9df014f8405cc);
+            
+        
+
+        marker_3df62c0ed48d1974ae5f4d329973c219.bindPopup(popup_9548cad8f4066042295baf2a39f4e506)
+        ;
+
+        
+    
+    
+            marker_3df62c0ed48d1974ae5f4d329973c219.bindTooltip(
+                `<div>
+                     🏥 Saloum
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3df62c0ed48d1974ae5f4d329973c219.setIcon(div_icon_baa492be8899ed8f25aab7fd5f0a7887);
+            
+    
+            var marker_9cddabc4c1f9a1c7b51dbdaca177f10c = L.marker(
+                [14.140458, -16.076359],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_aa03898965bf60e1e7eedb7d7b27b0c1 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_029a6a557ddd76de9ee82ac29858e59d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6f5310aec1dd839a4d877f8715677b5e = $(`<div id="html_6f5310aec1dd839a4d877f8715677b5e" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Village Artisanal</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.140458<br>Long : -16.076359<br><b>Quartier:</b> LEONA<br><b>Responsable:</b> Dr Mamadou Ka<br><b>Telephone:</b> 77 304 12 22<br><b>Personnel:</b> 10 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_029a6a557ddd76de9ee82ac29858e59d.setContent(html_6f5310aec1dd839a4d877f8715677b5e);
+            
+        
+
+        marker_9cddabc4c1f9a1c7b51dbdaca177f10c.bindPopup(popup_029a6a557ddd76de9ee82ac29858e59d)
+        ;
+
+        
+    
+    
+            marker_9cddabc4c1f9a1c7b51dbdaca177f10c.bindTooltip(
+                `<div>
+                     🏥 Village Artisanal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9cddabc4c1f9a1c7b51dbdaca177f10c.setIcon(div_icon_aa03898965bf60e1e7eedb7d7b27b0c1);
+            
+    
+            var marker_ea9d5713cfcd1516de0951cda0654979 = L.marker(
+                [14.158007, -16.067974],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_98bb10ea66b55eb3209e7dc552388dcc = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_120e8a912a7caf9b6bcfb8bd7e235b94 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1c2d7245982099008340fe5875856404 = $(`<div id="html_1c2d7245982099008340fe5875856404" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Al Fayda</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.158007<br>Long : -16.067974<br><b>Quartier:</b> MEDINA BAYE<br><b>Responsable:</b> Dr Assane Diouf<br><b>Telephone:</b> 77 506 71 46<br><b>Personnel:</b> 6 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_120e8a912a7caf9b6bcfb8bd7e235b94.setContent(html_1c2d7245982099008340fe5875856404);
+            
+        
+
+        marker_ea9d5713cfcd1516de0951cda0654979.bindPopup(popup_120e8a912a7caf9b6bcfb8bd7e235b94)
+        ;
+
+        
+    
+    
+            marker_ea9d5713cfcd1516de0951cda0654979.bindTooltip(
+                `<div>
+                     🏥 Al Fayda
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ea9d5713cfcd1516de0951cda0654979.setIcon(div_icon_98bb10ea66b55eb3209e7dc552388dcc);
+            
+    
+            var marker_e53d820835c097a4c9f7a7a49e47d422 = L.marker(
+                [14.161136, -16.065802],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_5dbbf3e7c3a712e312690a493c4f843e = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_d32ddfd1b07ba33292aedf22c15e6c31 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ff1ae3869975b99e88bef6a60e15c948 = $(`<div id="html_ff1ae3869975b99e88bef6a60e15c948" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Cheikh Al Islam</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.161136<br>Long : -16.065802<br><b>Quartier:</b> MEDINA BAYE<br><b>Responsable:</b> Dr Pape Moustapha Fall<br><b>Telephone:</b> 77 556 05 62<br><b>Personnel:</b> 5 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_d32ddfd1b07ba33292aedf22c15e6c31.setContent(html_ff1ae3869975b99e88bef6a60e15c948);
+            
+        
+
+        marker_e53d820835c097a4c9f7a7a49e47d422.bindPopup(popup_d32ddfd1b07ba33292aedf22c15e6c31)
+        ;
+
+        
+    
+    
+            marker_e53d820835c097a4c9f7a7a49e47d422.bindTooltip(
+                `<div>
+                     🏥 Cheikh Al Islam
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e53d820835c097a4c9f7a7a49e47d422.setIcon(div_icon_5dbbf3e7c3a712e312690a493c4f843e);
+            
+    
+            var marker_b2a49133344a7e45c5b7c1626f0079f3 = L.marker(
+                [14.163033, -16.06203],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_04ade8ec15c0860cdbd71c49db542546 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_6105946f24454291752c04db679b05b7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_046f1f53d79a28e68c5adbd762eef39d = $(`<div id="html_046f1f53d79a28e68c5adbd762eef39d" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Fatoumata Zahara</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.163033<br>Long : -16.062030<br><b>Quartier:</b> MEDINA BAYE<br><b>Responsable:</b> Dr Fatou Ousmane Niass<br><b>Telephone:</b> 33 941 74 91<br><b>Personnel:</b> 7 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_6105946f24454291752c04db679b05b7.setContent(html_046f1f53d79a28e68c5adbd762eef39d);
+            
+        
+
+        marker_b2a49133344a7e45c5b7c1626f0079f3.bindPopup(popup_6105946f24454291752c04db679b05b7)
+        ;
+
+        
+    
+    
+            marker_b2a49133344a7e45c5b7c1626f0079f3.bindTooltip(
+                `<div>
+                     🏥 Fatoumata Zahara
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b2a49133344a7e45c5b7c1626f0079f3.setIcon(div_icon_04ade8ec15c0860cdbd71c49db542546);
+            
+    
+            var marker_4d917004de1e40ac051e96f606c175c1 = L.marker(
+                [14.166902, -16.061993],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_91812912298301865b4c24f79c660da2 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_f8235e625cdf479bc0a809b044e8fd0e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_31c43c739755243536de8a0f069fa539 = $(`<div id="html_31c43c739755243536de8a0f069fa539" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Mame Ibrahima Fall</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.166902<br>Long : -16.061993<br><b>Quartier:</b> MEDINA BAYE<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_f8235e625cdf479bc0a809b044e8fd0e.setContent(html_31c43c739755243536de8a0f069fa539);
+            
+        
+
+        marker_4d917004de1e40ac051e96f606c175c1.bindPopup(popup_f8235e625cdf479bc0a809b044e8fd0e)
+        ;
+
+        
+    
+    
+            marker_4d917004de1e40ac051e96f606c175c1.bindTooltip(
+                `<div>
+                     🏥 Mame Ibrahima Fall
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4d917004de1e40ac051e96f606c175c1.setIcon(div_icon_91812912298301865b4c24f79c660da2);
+            
+    
+            var marker_d9c5537dc41cb2df6cccd61c0997639a = L.marker(
+                [14.159031, -16.065338],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_2b98b04a01c7fa9dc4ee49afb8ea0f15 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_043f3a0f47fa1d47b530b557a0288c1c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3e29852c405c9e3aeedca613182ec9d5 = $(`<div id="html_3e29852c405c9e3aeedca613182ec9d5" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Medina Baye</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.159031<br>Long : -16.065338<br><b>Quartier:</b> MEDINA BAYE<br><b>Responsable:</b> Dr Moustapha Dia<br><b>Telephone:</b> 33 941 10 22<br><b>Personnel:</b> 7 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_043f3a0f47fa1d47b530b557a0288c1c.setContent(html_3e29852c405c9e3aeedca613182ec9d5);
+            
+        
+
+        marker_d9c5537dc41cb2df6cccd61c0997639a.bindPopup(popup_043f3a0f47fa1d47b530b557a0288c1c)
+        ;
+
+        
+    
+    
+            marker_d9c5537dc41cb2df6cccd61c0997639a.bindTooltip(
+                `<div>
+                     🏥 Medina Baye
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d9c5537dc41cb2df6cccd61c0997639a.setIcon(div_icon_2b98b04a01c7fa9dc4ee49afb8ea0f15);
+            
+    
+            var marker_63286de27323c5ffd2448f9ab791695b = L.marker(
+                [14.133215, -16.070823],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_7ffbb37947130e7c0b5953b02f36c587 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_c3a04ddebba1d246967151e19bbe7499 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8e7bd1e1e4756957bd64d3f5f318bfe3 = $(`<div id="html_8e7bd1e1e4756957bd64d3f5f318bfe3" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Noirot</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.133215<br>Long : -16.070823<br><b>Quartier:</b> NDANGUANE<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_c3a04ddebba1d246967151e19bbe7499.setContent(html_8e7bd1e1e4756957bd64d3f5f318bfe3);
+            
+        
+
+        marker_63286de27323c5ffd2448f9ab791695b.bindPopup(popup_c3a04ddebba1d246967151e19bbe7499)
+        ;
+
+        
+    
+    
+            marker_63286de27323c5ffd2448f9ab791695b.bindTooltip(
+                `<div>
+                     🏥 Noirot
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_63286de27323c5ffd2448f9ab791695b.setIcon(div_icon_7ffbb37947130e7c0b5953b02f36c587);
+            
+    
+            var marker_27c351b739d048621b3ddd8ba23cb731 = L.marker(
+                [14.139002, -16.068478],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_66e73feefe4a64574896c3ef9a0fce1e = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_958715e870a3b56dd21b8eb0abad70ea = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_297349f08d326a531df6ba78e8536393 = $(`<div id="html_297349f08d326a531df6ba78e8536393" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Boulevard</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.139002<br>Long : -16.068478<br><b>Quartier:</b> NDAR BU NDAO<br><b>Responsable:</b> Dr Mamadou Saliou Diallo<br><b>Telephone:</b> 77 514 65 37<br><b>Personnel:</b> 5 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_958715e870a3b56dd21b8eb0abad70ea.setContent(html_297349f08d326a531df6ba78e8536393);
+            
+        
+
+        marker_27c351b739d048621b3ddd8ba23cb731.bindPopup(popup_958715e870a3b56dd21b8eb0abad70ea)
+        ;
+
+        
+    
+    
+            marker_27c351b739d048621b3ddd8ba23cb731.bindTooltip(
+                `<div>
+                     🏥 Boulevard
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_27c351b739d048621b3ddd8ba23cb731.setIcon(div_icon_66e73feefe4a64574896c3ef9a0fce1e);
+            
+    
+            var marker_c45c2df975d32ced831f5c6a91bda590 = L.marker(
+                [14.175054, -16.074827],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_b7e8217ba4f6ee699121cda1ad68c10f = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_db250177d66c37fc319e79020366b734 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4863e387270cd801be428d7a5082767c = $(`<div id="html_4863e387270cd801be428d7a5082767c" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Ngane</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.175054<br>Long : -16.074827<br><b>Quartier:</b> NGANE<br><b>Responsable:</b> Dr Mor Dieng<br><b>Telephone:</b> 77 834 33 10<br><b>Personnel:</b> 3 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_db250177d66c37fc319e79020366b734.setContent(html_4863e387270cd801be428d7a5082767c);
+            
+        
+
+        marker_c45c2df975d32ced831f5c6a91bda590.bindPopup(popup_db250177d66c37fc319e79020366b734)
+        ;
+
+        
+    
+    
+            marker_c45c2df975d32ced831f5c6a91bda590.bindTooltip(
+                `<div>
+                     🏥 Ngane
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c45c2df975d32ced831f5c6a91bda590.setIcon(div_icon_b7e8217ba4f6ee699121cda1ad68c10f);
+            
+    
+            var marker_1f0b3c4c374f863bf7fb80d566c82297 = L.marker(
+                [14.153841, -16.075727],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_eba309401bc131747e5e48b222582d4b = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_1b56546f26a7a0080730c60924d7436f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2507acbe2b1046e3f1e1b6c43ee6d45e = $(`<div id="html_2507acbe2b1046e3f1e1b6c43ee6d45e" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Passoire</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.153841<br>Long : -16.075727<br><b>Quartier:</b> NON RENSEIGNÉ<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_1b56546f26a7a0080730c60924d7436f.setContent(html_2507acbe2b1046e3f1e1b6c43ee6d45e);
+            
+        
+
+        marker_1f0b3c4c374f863bf7fb80d566c82297.bindPopup(popup_1b56546f26a7a0080730c60924d7436f)
+        ;
+
+        
+    
+    
+            marker_1f0b3c4c374f863bf7fb80d566c82297.bindTooltip(
+                `<div>
+                     🏥 Passoire
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1f0b3c4c374f863bf7fb80d566c82297.setIcon(div_icon_eba309401bc131747e5e48b222582d4b);
+            
+    
+            var marker_20c74fdb8ef8d8a7d67103a024f2ea63 = L.marker(
+                [14.16553, -16.079943],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_cf523f34483f6100087b14c6d1d2a40b = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_0006d5078659f766fbb0f7f5e476df53 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e5e4455c5f6adec6595789bbb1a1c3df = $(`<div id="html_e5e4455c5f6adec6595789bbb1a1c3df" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Carrefour Occas</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.165530<br>Long : -16.079943<br><b>Quartier:</b> OCCAS<br><b>Responsable:</b> Dr Michael Diouf<br><b>Telephone:</b> 77 566 63 61<br><b>Personnel:</b> 7 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_0006d5078659f766fbb0f7f5e476df53.setContent(html_e5e4455c5f6adec6595789bbb1a1c3df);
+            
+        
+
+        marker_20c74fdb8ef8d8a7d67103a024f2ea63.bindPopup(popup_0006d5078659f766fbb0f7f5e476df53)
+        ;
+
+        
+    
+    
+            marker_20c74fdb8ef8d8a7d67103a024f2ea63.bindTooltip(
+                `<div>
+                     🏥 Carrefour Occas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_20c74fdb8ef8d8a7d67103a024f2ea63.setIcon(div_icon_cf523f34483f6100087b14c6d1d2a40b);
+            
+    
+            var marker_426ccb8ad9201e7f97c2d88042dc77db = L.marker(
+                [14.159005, -16.099294],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_0f454f6475487e067c2af2e18245b444 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_4a30915258bda0c84643fb79ced3f20e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f2440f7d441061a4bea3ec54099679ad = $(`<div id="html_f2440f7d441061a4bea3ec54099679ad" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Parcelles Assainies</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.159005<br>Long : -16.099294<br><b>Quartier:</b> PARCELLES ASSAINIES<br><b>Responsable:</b> Dr Masaer Ngom<br><b>Telephone:</b> 77 698 35 21<br><b>Personnel:</b> 7 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_4a30915258bda0c84643fb79ced3f20e.setContent(html_f2440f7d441061a4bea3ec54099679ad);
+            
+        
+
+        marker_426ccb8ad9201e7f97c2d88042dc77db.bindPopup(popup_4a30915258bda0c84643fb79ced3f20e)
+        ;
+
+        
+    
+    
+            marker_426ccb8ad9201e7f97c2d88042dc77db.bindTooltip(
+                `<div>
+                     🏥 Parcelles Assainies
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_426ccb8ad9201e7f97c2d88042dc77db.setIcon(div_icon_0f454f6475487e067c2af2e18245b444);
+            
+    
+            var marker_aa09bbc8dec789adc2bd8dbe23f848a7 = L.marker(
+                [14.164774, -16.075149],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_91fdbe86632bd60ae5b9633935938d64 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_c9d6b57ddab2822a7ab909b12c95d2a3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_63041187ceccbeba08935be3d5059a18 = $(`<div id="html_63041187ceccbeba08935be3d5059a18" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Sokhna Diarra</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.164774<br>Long : -16.075149<br><b>Quartier:</b> SAM<br><b>Responsable:</b> Dr Cheikh Tidiane Tall<br><b>Telephone:</b> 77 941 17 17<br><b>Personnel:</b> 6 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_c9d6b57ddab2822a7ab909b12c95d2a3.setContent(html_63041187ceccbeba08935be3d5059a18);
+            
+        
+
+        marker_aa09bbc8dec789adc2bd8dbe23f848a7.bindPopup(popup_c9d6b57ddab2822a7ab909b12c95d2a3)
+        ;
+
+        
+    
+    
+            marker_aa09bbc8dec789adc2bd8dbe23f848a7.bindTooltip(
+                `<div>
+                     🏥 Sokhna Diarra
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_aa09bbc8dec789adc2bd8dbe23f848a7.setIcon(div_icon_91fdbe86632bd60ae5b9633935938d64);
+            
+    
+            var marker_0ebd73cc66b09ef89e209f2c4a23496f = L.marker(
+                [14.152265, -16.088385],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_ffb069d62ca3faceba369371ceb23663 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_f42c461b660d680c98b9179c78ed929e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f276d3e221452ddc9f7c039f36481b07 = $(`<div id="html_f276d3e221452ddc9f7c039f36481b07" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Imam Hassan Cisse</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.152265<br>Long : -16.088385<br><b>Quartier:</b> SARA<br><b>Responsable:</b> Dr Ibrahima Diop<br><b>Telephone:</b> 77 488 95 95<br><b>Personnel:</b> 6 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_f42c461b660d680c98b9179c78ed929e.setContent(html_f276d3e221452ddc9f7c039f36481b07);
+            
+        
+
+        marker_0ebd73cc66b09ef89e209f2c4a23496f.bindPopup(popup_f42c461b660d680c98b9179c78ed929e)
+        ;
+
+        
+    
+    
+            marker_0ebd73cc66b09ef89e209f2c4a23496f.bindTooltip(
+                `<div>
+                     🏥 Imam Hassan Cisse
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0ebd73cc66b09ef89e209f2c4a23496f.setIcon(div_icon_ffb069d62ca3faceba369371ceb23663);
+            
+    
+            var marker_8908307a62cabd22f172ad25d50ed456 = L.marker(
+                [14.154382, -16.091999],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_5191e9cde8f491d193c12d17a926adac = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_8136df802b994a4416e07c5b175a72c2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d33f85f2ddf0ec79ed38b11891b18fb5 = $(`<div id="html_d33f85f2ddf0ec79ed38b11891b18fb5" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Matlabu Chifai</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.154382<br>Long : -16.091999<br><b>Quartier:</b> SARA<br><b>Responsable:</b> Dr Alioune Seck<br><b>Telephone:</b> 77 859 33 65<br><b>Personnel:</b> 5 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_8136df802b994a4416e07c5b175a72c2.setContent(html_d33f85f2ddf0ec79ed38b11891b18fb5);
+            
+        
+
+        marker_8908307a62cabd22f172ad25d50ed456.bindPopup(popup_8136df802b994a4416e07c5b175a72c2)
+        ;
+
+        
+    
+    
+            marker_8908307a62cabd22f172ad25d50ed456.bindTooltip(
+                `<div>
+                     🏥 Matlabu Chifai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8908307a62cabd22f172ad25d50ed456.setIcon(div_icon_5191e9cde8f491d193c12d17a926adac);
+            
+    
+            var marker_934d1afd562547fd25d138e9b57a1228 = L.marker(
+                [14.151845, -16.08326],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_28c87deef345e0308c8c2c680d172415 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_bec11a252a495796ab44b59fe9da5e1b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_029c9d3675f23bcf55aac1860cdfb525 = $(`<div id="html_029c9d3675f23bcf55aac1860cdfb525" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Sidi Kharachi</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.151845<br>Long : -16.083260<br><b>Quartier:</b> SARA<br><b>Responsable:</b> Dr Maleye Diagne<br><b>Telephone:</b> 78 633 43 98<br><b>Personnel:</b> 3 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_bec11a252a495796ab44b59fe9da5e1b.setContent(html_029c9d3675f23bcf55aac1860cdfb525);
+            
+        
+
+        marker_934d1afd562547fd25d138e9b57a1228.bindPopup(popup_bec11a252a495796ab44b59fe9da5e1b)
+        ;
+
+        
+    
+    
+            marker_934d1afd562547fd25d138e9b57a1228.bindTooltip(
+                `<div>
+                     🏥 Sidi Kharachi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_934d1afd562547fd25d138e9b57a1228.setIcon(div_icon_28c87deef345e0308c8c2c680d172415);
+            
+    
+            var marker_76ebffe01c84045d43121e189cc555b4 = L.marker(
+                [14.159267, -16.099323],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_d8c68392aa5ce1a7fd2992a57145c125 = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_9c20247270be50dcdb2a6f184ea9f9b2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ff234299c342d229a6be4899982022f8 = $(`<div id="html_ff234299c342d229a6be4899982022f8" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Sarra Ndigue Faye</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.159267<br>Long : -16.099323<br><b>Quartier:</b> SARRA<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_9c20247270be50dcdb2a6f184ea9f9b2.setContent(html_ff234299c342d229a6be4899982022f8);
+            
+        
+
+        marker_76ebffe01c84045d43121e189cc555b4.bindPopup(popup_9c20247270be50dcdb2a6f184ea9f9b2)
+        ;
+
+        
+    
+    
+            marker_76ebffe01c84045d43121e189cc555b4.bindTooltip(
+                `<div>
+                     🏥 Sarra Ndigue Faye
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_76ebffe01c84045d43121e189cc555b4.setIcon(div_icon_d8c68392aa5ce1a7fd2992a57145c125);
+            
+    
+            var marker_b8fa3e18bb302dc227b568f647ada76b = L.marker(
+                [14.157575, -16.075773],
+                {
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var div_icon_1552ca3c855545ead266b2206e62b7fe = L.divIcon({
+  "html": "\n\u003cdiv style=\"position:relative;width:36px;height:44px;\"\u003e\n  \u003cdiv style=\"position:absolute;top:0;left:0;width:36px;height:36px;\n              background:linear-gradient(145deg,#00c853,#0d8a4f);\n              border-radius:50% 50% 50% 0;transform:rotate(-45deg);\n              border:2px solid white;\n              box-shadow:0 3px 10px rgba(0,0,0,.4);\"\u003e\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;top:3px;left:3px;width:30px;height:30px;\n              display:flex;align-items:center;justify-content:center;\n              font-size:16px;color:white;font-weight:900;\"\u003e\u271a\u003c/div\u003e\n  \u003cdiv style=\"position:absolute;bottom:0;left:13px;width:10px;height:10px;\n              background:#0d8a4f;clip-path:polygon(0 0,100% 0,50% 100%);\"\u003e\u003c/div\u003e\n\u003c/div\u003e",
+  "iconSize": [36, 44],
+  "iconAnchor": [18, 44],
+  "popupAnchor": [0, -44],
+  "className": "empty",
+});
+        
+    
+        var popup_0ff6ca593fca8d1f3210c927bd1445ee = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9d5aa92dcf66623f910413ff7140e1a6 = $(`<div id="html_9d5aa92dcf66623f910413ff7140e1a6" style="width: 100.0%; height: 100.0%;"><div style="font-family:Poppins,Arial,sans-serif;min-width:240px;"><div style="background:linear-gradient(135deg,#0d8a4f,#00c853);color:white;padding:12px 16px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;text-align:center;">🏥 Du Lycee</div><div style="background:#f0fdf4;padding:12px 16px;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;font-size:12px;color:#333;"><b>Coordonnees GPS</b><br>Lat  : 14.157575<br>Long : -16.075773<br><b>Quartier:</b> TABANGOYE<br><b>Responsable:</b> Dr Alioune Badara Ndiaye<br><b>Telephone:</b> 77 443 49 75<br><b>Personnel:</b> 3 employes<br><br><b>Distances estimees :</b><br>🟢 500m  -> ~6 min a pied<br>🟡 1000m -> ~12 min a pied<br>🔴 2000m -> ~25 min a pied</div></div></div>`)[0];
+                popup_0ff6ca593fca8d1f3210c927bd1445ee.setContent(html_9d5aa92dcf66623f910413ff7140e1a6);
+            
+        
+
+        marker_b8fa3e18bb302dc227b568f647ada76b.bindPopup(popup_0ff6ca593fca8d1f3210c927bd1445ee)
+        ;
+
+        
+    
+    
+            marker_b8fa3e18bb302dc227b568f647ada76b.bindTooltip(
+                `<div>
+                     🏥 Du Lycee
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b8fa3e18bb302dc227b568f647ada76b.setIcon(div_icon_1552ca3c855545ead266b2206e62b7fe);
+            
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+        
+    
+            var tile_layer_dd15c4db31763daaa11b7315fae7160e = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_c79abec9e81d675ffce6a00f4b64c550 = new L.Control.MiniMap(
+                tile_layer_dd15c4db31763daaa11b7315fae7160e,
+                {
+  "position": "bottomleft",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_78dc6502aad05b312406eab43355faff.addControl(mini_map_c79abec9e81d675ffce6a00f4b64c550);
+        
+    
+            var layer_control_4e5bb319161e3dfa83f8c6abb651e28d_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_8894ffd87f9d24c937955439366d94d4,
+                    "OpenStreetMap" : tile_layer_f886576b4337d2a23880152ba57eaba3,
+                    "Sombre" : tile_layer_f662620e5cb8fa3e89fa1c61f07498d3,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_4e5bb319161e3dfa83f8c6abb651e28d = L.control.layers(
+                layer_control_4e5bb319161e3dfa83f8c6abb651e28d_layers.base_layers,
+                layer_control_4e5bb319161e3dfa83f8c6abb651e28d_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_78dc6502aad05b312406eab43355faff);
+
+        
+</script>
+</html>
